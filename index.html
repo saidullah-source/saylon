@@ -1,0 +1,2519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOIR LUXE — The Ultimate Luxury Salon Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@200;300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,800;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g1:#B8860B;--g2:#DAA520;--g3:#FFD700;--g4:#F4C430;--g5:#C9A84C;
+  --gold:linear-gradient(135deg,#B8860B,#DAA520,#FFD700,#DAA520,#B8860B);
+  --gold-solid:#C9A84C;--gold-light:#F0D080;--gold-dark:#8B6914;
+  --black:#050505;--dark:#0A0A0A;--dark2:#111;--dark3:#181818;--dark4:#222;
+  --white:#FAFAFA;--off-white:#F5F0E8;
+  --gray1:#999;--gray2:#666;--gray3:#444;--gray4:#2A2A2A;
+  --success:#2ECC71;--danger:#E74C3C;--warn:#F39C12;--info:#3498DB;
+  --font-serif:'Cormorant Garamond',serif;
+  --font-display:'Playfair Display',serif;
+  --font-sans:'Inter',sans-serif;
+  --radius:2px;
+  --trans:all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  font-family:var(--font-sans);
+  background:var(--black);
+  color:var(--white);
+  overflow-x:hidden;
+  cursor:none;
+}
+::selection{background:rgba(201,168,76,0.3);color:var(--white);}
+
+/* ══════════════════════════════════════
+   CUSTOM CURSOR
+══════════════════════════════════════ */
+#cursor{
+  position:fixed;width:12px;height:12px;
+  background:var(--gold-solid);border-radius:50%;
+  pointer-events:none;z-index:99999;
+  transform:translate(-50%,-50%);
+  transition:width 0.2s,height 0.2s,background 0.2s;
+  mix-blend-mode:difference;
+}
+#cursor-ring{
+  position:fixed;width:44px;height:44px;
+  border:1px solid rgba(201,168,76,0.6);border-radius:50%;
+  pointer-events:none;z-index:99998;
+  transform:translate(-50%,-50%);
+  transition:all 0.15s ease;
+}
+body:has(a:hover) #cursor,body:has(button:hover) #cursor{width:20px;height:20px;}
+body:has(a:hover) #cursor-ring,body:has(button:hover) #cursor-ring{width:60px;height:60px;border-color:var(--gold-solid);}
+
+/* ══════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════ */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:#000;}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--g1),var(--g3));border-radius:2px;}
+
+/* ══════════════════════════════════════
+   LOADING SCREEN
+══════════════════════════════════════ */
+#loader{
+  position:fixed;inset:0;z-index:100000;
+  background:var(--black);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity 0.8s ease,visibility 0.8s ease;
+}
+#loader.hide{opacity:0;visibility:hidden;}
+.loader-brand{
+  font-family:var(--font-display);font-size:clamp(32px,6vw,64px);
+  font-weight:900;letter-spacing:12px;text-transform:uppercase;
+  background:var(--gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:loaderPulse 1.5s ease-in-out infinite;
+}
+@keyframes loaderPulse{0%,100%{opacity:0.4;letter-spacing:12px;}50%{opacity:1;letter-spacing:18px;}}
+.loader-bar-wrap{width:200px;height:1px;background:var(--gray3);margin-top:40px;overflow:hidden;}
+.loader-bar{height:100%;width:0;background:linear-gradient(90deg,var(--g1),var(--g3));animation:loaderFill 2s ease forwards;}
+@keyframes loaderFill{to{width:100%;}}
+.loader-text{font-size:11px;letter-spacing:4px;color:var(--gray1);text-transform:uppercase;margin-top:16px;animation:fadeOsc 1.5s ease infinite;}
+@keyframes fadeOsc{0%,100%{opacity:0.3;}50%{opacity:1;}}
+
+/* ══════════════════════════════════════
+   PAGES
+══════════════════════════════════════ */
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+
+/* ══════════════════════════════════════
+   SCROLL ANIMATIONS
+══════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(50px);transition:opacity 0.9s cubic-bezier(0.25,0.46,0.45,0.94),transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-60px);transition:opacity 0.9s ease,transform 0.9s ease;}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(60px);transition:opacity 0.9s ease,transform 0.9s ease;}
+.reveal-right.visible{opacity:1;transform:translateX(0);}
+.reveal-scale{opacity:0;transform:scale(0.85);transition:opacity 0.9s ease,transform 0.9s ease;}
+.reveal-scale.visible{opacity:1;transform:scale(1);}
+[data-delay="100"]{transition-delay:0.1s;}
+[data-delay="200"]{transition-delay:0.2s;}
+[data-delay="300"]{transition-delay:0.3s;}
+[data-delay="400"]{transition-delay:0.4s;}
+[data-delay="500"]{transition-delay:0.5s;}
+[data-delay="600"]{transition-delay:0.6s;}
+
+/* ══════════════════════════════════════
+   GOLD TEXT
+══════════════════════════════════════ */
+.gold-text{background:var(--gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.shimmer{
+  background:linear-gradient(90deg,var(--g1) 0%,var(--g3) 25%,var(--g1) 50%,var(--g3) 75%,var(--g1) 100%);
+  background-size:300% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shimmerMove 4s linear infinite;
+}
+@keyframes shimmerMove{to{background-position:-300% center;}}
+
+/* ══════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:var(--font-sans);font-weight:600;font-size:11px;
+  letter-spacing:3px;text-transform:uppercase;cursor:pointer;
+  border:none;position:relative;overflow:hidden;text-decoration:none;
+  transition:var(--trans);
+}
+.btn-primary{
+  background:var(--gold);color:var(--black);padding:18px 48px;
+}
+.btn-primary::before{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);
+  transition:left 0.6s ease;
+}
+.btn-primary:hover::before{left:100%;}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(201,168,76,0.5);}
+.btn-secondary{
+  background:transparent;color:var(--gold-solid);
+  border:1px solid var(--gold-solid);padding:17px 47px;
+}
+.btn-secondary:hover{background:var(--gold-solid);color:var(--black);transform:translateY(-3px);}
+.btn-ghost{
+  background:transparent;color:var(--white);
+  border:1px solid rgba(255,255,255,0.2);padding:12px 28px;
+  font-size:10px;letter-spacing:2px;
+}
+.btn-ghost:hover{border-color:var(--gold-solid);color:var(--gold-solid);}
+.btn-sm{padding:10px 22px;font-size:10px;letter-spacing:2px;}
+.btn-xs{padding:7px 14px;font-size:9px;letter-spacing:1.5px;}
+.btn-danger-outline{background:transparent;border:1px solid var(--danger);color:var(--danger);padding:7px 14px;font-size:9px;letter-spacing:1.5px;cursor:pointer;}
+.btn-danger-outline:hover{background:var(--danger);color:#fff;}
+.btn-success-outline{background:transparent;border:1px solid var(--success);color:var(--success);padding:7px 14px;font-size:9px;letter-spacing:1.5px;cursor:pointer;}
+.btn-success-outline:hover{background:var(--success);color:#fff;}
+
+/* ══════════════════════════════════════
+   FORMS
+══════════════════════════════════════ */
+.fg{margin-bottom:22px;}
+.fg label{display:block;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gray1);margin-bottom:10px;}
+.fg input,.fg select,.fg textarea{
+  width:100%;background:rgba(255,255,255,0.03);
+  border:1px solid rgba(201,168,76,0.15);
+  color:var(--white);padding:15px 18px;
+  font-family:var(--font-sans);font-size:14px;outline:none;
+  transition:var(--trans);border-radius:var(--radius);
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{
+  border-color:var(--gold-solid);background:rgba(201,168,76,0.04);
+  box-shadow:0 0 0 3px rgba(201,168,76,0.08);
+}
+.fg select option{background:var(--dark2);}
+.fg textarea{resize:vertical;min-height:100px;}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--gray2);}
+
+/* ══════════════════════════════════════
+   GLASS
+══════════════════════════════════════ */
+.glass{background:rgba(255,255,255,0.02);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(201,168,76,0.12);}
+.glass-dark{background:rgba(0,0,0,0.7);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid rgba(201,168,76,0.15);}
+
+/* ══════════════════════════════════════
+   SECTION BASE
+══════════════════════════════════════ */
+.section{padding:120px 80px;position:relative;}
+.section-sm{padding:80px 80px;}
+@media(max-width:768px){.section{padding:80px 24px;}.section-sm{padding:60px 24px;}}
+.section-tag{
+  display:inline-flex;align-items:center;gap:14px;
+  font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold-solid);margin-bottom:20px;
+}
+.section-tag::before,.section-tag::after{content:'';width:30px;height:1px;background:var(--gold-solid);}
+.section-title{
+  font-family:var(--font-display);
+  font-size:clamp(38px,5.5vw,72px);
+  font-weight:800;line-height:1.05;margin-bottom:20px;
+}
+.section-sub{
+  font-family:var(--font-serif);font-size:clamp(16px,2vw,20px);
+  color:var(--gray1);line-height:1.8;max-width:580px;
+}
+.divider-gold{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-solid),transparent);margin:24px 0;}
+
+/* ══════════════════════════════════════
+   TOAST & MODAL
+══════════════════════════════════════ */
+#toast-wrap{position:fixed;bottom:30px;right:30px;z-index:99990;display:flex;flex-direction:column;gap:10px;}
+.toast-item{
+  padding:16px 24px;font-size:13px;font-weight:500;border-radius:3px;
+  display:flex;align-items:center;gap:12px;min-width:280px;max-width:380px;
+  animation:toastIn 0.4s cubic-bezier(0.25,0.46,0.45,0.94) forwards;
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+}
+@keyframes toastIn{from{opacity:0;transform:translateX(100px);}to{opacity:1;transform:translateX(0);}}
+.toast-success{background:rgba(46,204,113,0.95);color:#fff;}
+.toast-error{background:rgba(231,76,60,0.95);color:#fff;}
+.toast-info{background:rgba(201,168,76,0.95);color:var(--black);}
+.modal-bg{
+  display:none;position:fixed;inset:0;z-index:99000;
+  background:rgba(0,0,0,0.92);backdrop-filter:blur(8px);
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-bg.open{display:flex;}
+.modal-box{
+  background:var(--dark2);border:1px solid rgba(201,168,76,0.25);
+  padding:50px;max-width:600px;width:100%;position:relative;
+  animation:modalIn 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+@keyframes modalIn{from{opacity:0;transform:scale(0.9) translateY(30px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.modal-box::before{content:'';position:absolute;top:0;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-solid),transparent);}
+.modal-close{position:absolute;top:18px;right:18px;background:none;border:none;color:var(--gray1);font-size:22px;cursor:pointer;transition:color 0.3s;line-height:1;}
+.modal-close:hover{color:var(--gold-solid);}
+.modal-title{font-family:var(--font-display);font-size:26px;font-weight:700;margin-bottom:24px;}
+
+/* ══════════════════════════════════════
+   BADGE
+══════════════════════════════════════ */
+.badge{display:inline-block;padding:5px 14px;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;border-radius:2px;}
+.b-success{background:rgba(46,204,113,0.12);color:var(--success);border:1px solid rgba(46,204,113,0.25);}
+.b-warn{background:rgba(243,156,18,0.12);color:var(--warn);border:1px solid rgba(243,156,18,0.25);}
+.b-danger{background:rgba(231,76,60,0.12);color:var(--danger);border:1px solid rgba(231,76,60,0.25);}
+.b-info{background:rgba(52,152,219,0.12);color:var(--info);border:1px solid rgba(52,152,219,0.25);}
+.b-gold{background:rgba(201,168,76,0.12);color:var(--gold-solid);border:1px solid rgba(201,168,76,0.25);}
+
+/* ══════════════════════════════════════
+   ██████████ LOGIN PAGE ██████████
+══════════════════════════════════════ */
+#login-page{
+  min-height:100vh;display:flex;position:relative;overflow:hidden;
+}
+.login-left{
+  flex:1;position:relative;overflow:hidden;
+  display:flex;align-items:flex-end;
+}
+@media(max-width:768px){.login-left{display:none;}}
+.login-left-img{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=85') center/cover no-repeat;
+  filter:brightness(0.45);
+  transform:scale(1.05);
+  animation:slowZoom 12s ease-in-out infinite alternate;
+}
+@keyframes slowZoom{from{transform:scale(1.05);}to{transform:scale(1.15);}}
+.login-left-content{position:relative;z-index:2;padding:60px;margin-bottom:0;}
+.login-left-quote{
+  font-family:var(--font-serif);font-size:28px;font-style:italic;
+  color:rgba(255,255,255,0.85);line-height:1.5;margin-bottom:16px;
+}
+.login-left-author{font-size:12px;letter-spacing:3px;color:var(--gold-solid);text-transform:uppercase;}
+.login-right{
+  width:520px;flex-shrink:0;
+  background:var(--dark);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:60px 50px;position:relative;overflow-y:auto;
+}
+@media(max-width:768px){.login-right{width:100%;padding:40px 24px;}}
+.login-right::before{
+  content:'';position:absolute;top:0;left:0;bottom:0;width:1px;
+  background:linear-gradient(180deg,transparent,var(--gold-solid) 30%,var(--gold-solid) 70%,transparent);
+}
+.login-logo-text{
+  font-family:var(--font-display);font-size:42px;font-weight:900;letter-spacing:8px;
+  text-align:center;margin-bottom:4px;
+}
+.login-logo-sub{font-size:10px;letter-spacing:5px;color:var(--gray1);text-transform:uppercase;text-align:center;margin-bottom:50px;}
+.login-tabs{display:flex;width:100%;border-bottom:1px solid rgba(201,168,76,0.15);margin-bottom:36px;}
+.ltab{
+  flex:1;padding:14px;text-align:center;cursor:pointer;font-size:11px;
+  font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray2);
+  border-bottom:2px solid transparent;margin-bottom:-1px;transition:var(--trans);
+}
+.ltab.active{color:var(--gold-solid);border-bottom-color:var(--gold-solid);}
+.l-err,.l-ok{font-size:13px;padding:12px 16px;margin-bottom:18px;display:none;border-radius:2px;}
+.l-err{background:rgba(231,76,60,0.08);border:1px solid rgba(231,76,60,0.3);color:var(--danger);}
+.l-ok{background:rgba(46,204,113,0.08);border:1px solid rgba(46,204,113,0.3);color:var(--success);}
+.guest-link{font-size:12px;color:var(--gray2);text-align:center;margin-top:24px;}
+.guest-link span{color:var(--gold-solid);cursor:pointer;text-decoration:underline;}
+
+/* ══════════════════════════════════════
+   ██████████ MAIN WEBSITE ██████████
+══════════════════════════════════════ */
+/* NAVBAR */
+#site{background:var(--black);}
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:5000;
+  padding:28px 80px;display:flex;align-items:center;justify-content:space-between;
+  transition:all 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.navbar.solid{
+  padding:16px 80px;
+  background:rgba(5,5,5,0.96);backdrop-filter:blur(30px);
+  border-bottom:1px solid rgba(201,168,76,0.12);
+}
+@media(max-width:768px){.navbar{padding:18px 24px;}.navbar.solid{padding:14px 24px;}}
+.nav-logo{
+  font-family:var(--font-display);font-size:26px;font-weight:900;
+  letter-spacing:5px;text-decoration:none;
+  background:var(--gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.nav-links{list-style:none;display:flex;gap:44px;align-items:center;}
+.nav-links a{
+  color:rgba(255,255,255,0.7);text-decoration:none;font-size:11px;
+  font-weight:600;letter-spacing:2px;text-transform:uppercase;position:relative;
+  transition:color 0.3s;
+}
+.nav-links a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:1px;background:var(--gold-solid);transition:width 0.3s;}
+.nav-links a:hover{color:var(--gold-solid);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{display:flex;align-items:center;gap:16px;}
+.hamburger{display:none;flex-direction:column;gap:6px;cursor:pointer;}
+.hamburger span{width:28px;height:1.5px;background:var(--gold-solid);transition:all 0.3s;}
+@media(max-width:1024px){.nav-links{display:none;}.hamburger{display:flex;}}
+.mob-nav{
+  display:none;position:fixed;inset:0;z-index:4999;
+  background:rgba(5,5,5,0.98);backdrop-filter:blur(30px);
+  flex-direction:column;align-items:center;justify-content:center;gap:40px;
+}
+.mob-nav.open{display:flex;}
+.mob-nav a{font-family:var(--font-display);font-size:32px;color:var(--white);text-decoration:none;transition:color 0.3s;}
+.mob-nav a:hover{color:var(--gold-solid);}
+.mob-nav-close{position:absolute;top:24px;right:24px;background:none;border:none;color:var(--gold-solid);font-size:32px;cursor:pointer;}
+
+/* ══════ OFFERS TICKER ══════ */
+.ticker-wrap{background:var(--gold);overflow:hidden;padding:11px 0;}
+.ticker-inner{display:flex;animation:tickerScroll 35s linear infinite;}
+.ticker-item{white-space:nowrap;padding:0 50px;font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--black);display:flex;align-items:center;gap:20px;}
+.ticker-item::after{content:'◆';opacity:0.4;font-size:8px;}
+@keyframes tickerScroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ══════ HERO ══════ */
+.hero{
+  min-height:100vh;position:relative;display:flex;align-items:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1920&q=85') center/cover no-repeat;
+  filter:brightness(0.28);
+  transform:scale(1.08);
+  animation:heroZoom 18s ease-in-out infinite alternate;
+}
+@keyframes heroZoom{from{transform:scale(1.08);}to{transform:scale(1.18);}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,5,5,0.85) 0%,rgba(5,5,5,0.3) 60%,rgba(5,5,5,0.7) 100%);}
+.hero-left-line{position:absolute;left:80px;top:50%;transform:translateY(-50%);width:1px;height:200px;background:linear-gradient(180deg,transparent,var(--gold-solid),transparent);opacity:0.5;}
+.hero-content{position:relative;z-index:2;padding:0 80px;max-width:900px;}
+@media(max-width:768px){.hero-content{padding:0 24px;}.hero-left-line{display:none;}}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:16px;
+  padding:10px 24px;margin-bottom:36px;
+  background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.25);
+}
+.hero-eyebrow span{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold-solid);}
+.hero-h1{
+  font-family:var(--font-display);
+  font-size:clamp(56px,9vw,120px);
+  font-weight:900;line-height:0.95;
+  margin-bottom:30px;
+  overflow:hidden;
+}
+.hero-h1-line{display:block;transform:translateY(110%);animation:lineReveal 1s cubic-bezier(0.25,0.46,0.45,0.94) forwards;}
+.hero-h1-line:nth-child(2){animation-delay:0.15s;}
+.hero-h1-line:nth-child(3){animation-delay:0.3s;}
+@keyframes lineReveal{to{transform:translateY(0);}}
+.hero-p{
+  font-family:var(--font-serif);font-size:clamp(17px,2vw,22px);
+  color:rgba(255,255,255,0.65);line-height:1.7;max-width:520px;
+  margin-bottom:50px;
+  opacity:0;animation:fadeUp 1s ease 0.6s forwards;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fadeUp 1s ease 0.8s forwards;}
+.hero-scroll-cue{
+  position:absolute;bottom:50px;left:50%;transform:translateX(-50%);
+  z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;
+}
+.scroll-mouse{width:26px;height:42px;border:1px solid rgba(201,168,76,0.4);border-radius:13px;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;}
+.scroll-dot{width:4px;height:8px;background:var(--gold-solid);border-radius:2px;animation:scrollAnim 2s ease-in-out infinite;}
+@keyframes scrollAnim{0%{transform:translateY(0);opacity:1;}80%{transform:translateY(16px);opacity:0;}100%{transform:translateY(0);opacity:0;}}
+.scroll-text{font-size:9px;letter-spacing:4px;color:var(--gray1);text-transform:uppercase;}
+.hero-stats{
+  position:absolute;right:80px;bottom:100px;z-index:2;
+  display:flex;flex-direction:column;gap:20px;
+  opacity:0;animation:fadeUp 1s ease 1s forwards;
+}
+@media(max-width:768px){.hero-stats{display:none;}}
+.hero-stat{text-align:right;}
+.hero-stat-num{font-family:var(--font-display);font-size:36px;font-weight:900;line-height:1;}
+.hero-stat-label{font-size:10px;letter-spacing:3px;color:var(--gray1);text-transform:uppercase;}
+
+/* ══════ MARQUEE DIVIDER ══════ */
+.marquee-div{
+  padding:20px 0;border-top:1px solid rgba(201,168,76,0.08);
+  border-bottom:1px solid rgba(201,168,76,0.08);
+  overflow:hidden;
+}
+.marquee-inner{display:flex;animation:marqueeScroll 20s linear infinite;}
+.marquee-word{
+  white-space:nowrap;padding:0 40px;font-family:var(--font-display);
+  font-size:clamp(24px,4vw,48px);font-weight:800;letter-spacing:4px;
+  color:transparent;-webkit-text-stroke:1px rgba(201,168,76,0.3);text-transform:uppercase;
+}
+.marquee-word.filled{-webkit-text-stroke:none;background:var(--gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+@keyframes marqueeScroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ══════ ABOUT ══════ */
+#about{background:var(--dark);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;}
+@media(max-width:1024px){.about-grid{grid-template-columns:1fr;gap:60px;}}
+.about-img-wrap{position:relative;}
+.about-img-main{
+  width:85%;aspect-ratio:3/4;object-fit:cover;
+  border:1px solid rgba(201,168,76,0.2);
+  display:block;position:relative;z-index:2;
+}
+.about-img-float{
+  position:absolute;right:0;bottom:-60px;
+  width:55%;aspect-ratio:1/1;object-fit:cover;
+  border:1px solid rgba(201,168,76,0.3);border-left:3px solid var(--gold-solid);
+  z-index:3;
+  animation:floatImg 4s ease-in-out infinite alternate;
+}
+@keyframes floatImg{from{transform:translateY(0);}to{transform:translateY(-15px);}}
+.about-bg-text{
+  position:absolute;top:-40px;left:-20px;z-index:1;
+  font-family:var(--font-display);font-size:clamp(80px,12vw,160px);font-weight:900;
+  color:transparent;-webkit-text-stroke:1px rgba(201,168,76,0.06);
+  text-transform:uppercase;line-height:1;pointer-events:none;user-select:none;
+}
+.about-text{padding-bottom:60px;}
+.about-text p{font-family:var(--font-serif);font-size:18px;color:var(--gray1);line-height:1.9;margin-bottom:20px;}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:50px;border:1px solid rgba(201,168,76,0.12);}
+.astat{
+  padding:30px;text-align:center;
+  border-right:1px solid rgba(201,168,76,0.12);
+  transition:var(--trans);
+}
+.astat:last-child{border-right:none;}
+.astat:hover{background:rgba(201,168,76,0.04);}
+.astat-num{font-family:var(--font-display);font-size:44px;font-weight:900;line-height:1;}
+.astat-lbl{font-size:10px;letter-spacing:3px;color:var(--gray1);text-transform:uppercase;margin-top:6px;}
+
+/* ══════ WHY CHOOSE US ══════ */
+#why{background:var(--black);}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(201,168,76,0.08);}
+@media(max-width:1024px){.why-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.why-grid{grid-template-columns:1fr;}}
+.why-card{
+  background:var(--black);padding:50px 36px;
+  transition:var(--trans);position:relative;overflow:hidden;
+}
+.why-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform 0.4s ease;transform-origin:left;}
+.why-card:hover{background:rgba(201,168,76,0.04);}
+.why-card:hover::after{transform:scaleX(1);}
+.why-icon{font-size:32px;margin-bottom:24px;display:block;}
+.why-title{font-family:var(--font-display);font-size:22px;font-weight:700;margin-bottom:14px;}
+.why-desc{font-size:14px;color:var(--gray1);line-height:1.7;}
+
+/* ══════ SERVICES ══════ */
+#services{background:var(--dark);}
+.svc-intro{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:70px;}
+@media(max-width:768px){.svc-intro{grid-template-columns:1fr;gap:30px;}}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,168,76,0.08);}
+@media(max-width:1024px){.svc-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.svc-grid{grid-template-columns:1fr;}}
+.svc-card{background:var(--dark);position:relative;overflow:hidden;cursor:pointer;}
+.svc-card-img{width:100%;height:300px;object-fit:cover;transition:transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94),filter 0.5s;}
+.svc-card:hover .svc-card-img{transform:scale(1.06);filter:brightness(0.7);}
+.svc-card-body{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:32px;background:linear-gradient(to top,rgba(5,5,5,0.98) 40%,transparent);
+  transform:translateY(0);transition:var(--trans);
+}
+.svc-cat{font-size:9px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--gold-solid);margin-bottom:8px;}
+.svc-name{font-family:var(--font-display);font-size:24px;font-weight:700;margin-bottom:6px;}
+.svc-desc{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6;margin-bottom:16px;opacity:0;transform:translateY(10px);transition:all 0.4s ease 0.05s;}
+.svc-card:hover .svc-desc{opacity:1;transform:translateY(0);}
+.svc-foot{display:flex;align-items:center;justify-content:space-between;}
+.svc-price{font-family:var(--font-display);font-size:26px;font-weight:700;}
+.svc-dur{font-size:11px;color:var(--gray1);}
+
+/* ══════ TEAM ══════ */
+#team{background:var(--black);}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+@media(max-width:1024px){.team-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.team-grid{grid-template-columns:1fr;}}
+.team-card{position:relative;overflow:hidden;cursor:pointer;}
+.team-img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(30%);transition:all 0.5s;}
+.team-card:hover .team-img{filter:grayscale(0%);transform:scale(1.04);}
+.team-info{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:30px 24px;
+  background:linear-gradient(to top,rgba(5,5,5,0.95) 60%,transparent);
+}
+.team-name{font-family:var(--font-display);font-size:22px;font-weight:700;margin-bottom:4px;}
+.team-role{font-size:11px;letter-spacing:3px;color:var(--gold-solid);text-transform:uppercase;}
+.team-overlay{
+  position:absolute;inset:0;background:rgba(5,5,5,0.7);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity 0.4s;backdrop-filter:blur(4px);
+}
+.team-card:hover .team-overlay{opacity:1;}
+.team-social{display:flex;gap:12px;}
+.tsocial{width:40px;height:40px;border:1px solid rgba(201,168,76,0.5);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--gold-solid);transition:var(--trans);}
+.tsocial:hover{background:var(--gold-solid);color:var(--black);}
+
+/* ══════ GALLERY ══════ */
+#gallery{background:var(--dark);}
+.gallery-masonry{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:280px 280px;
+  gap:8px;
+}
+@media(max-width:1024px){.gallery-masonry{grid-template-columns:repeat(2,1fr);grid-template-rows:auto;}}
+@media(max-width:600px){.gallery-masonry{grid-template-columns:1fr;}}
+.gal-item{overflow:hidden;position:relative;}
+.gal-item:first-child{grid-column:span 2;grid-row:span 2;}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);}
+.gal-item:hover img{transform:scale(1.08);}
+.gal-item::after{content:'';position:absolute;inset:0;background:rgba(201,168,76,0.15);opacity:0;transition:opacity 0.4s;}
+.gal-item:hover::after{opacity:1;}
+
+/* ══════ BOOKING ══════ */
+#booking{background:var(--black);}
+.booking-wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:0;border:1px solid rgba(201,168,76,0.12);}
+@media(max-width:1024px){.booking-wrap{grid-template-columns:1fr;}}
+.booking-left{
+  padding:60px;
+  background:url('https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=800&q=80') center/cover;
+  position:relative;display:flex;align-items:flex-end;min-height:400px;
+}
+.booking-left-overlay{position:absolute;inset:0;background:rgba(5,5,5,0.75);}
+.booking-left-content{position:relative;z-index:2;}
+.booking-left h3{font-family:var(--font-display);font-size:36px;font-weight:800;margin-bottom:16px;}
+.booking-left p{font-family:var(--font-serif);font-size:17px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:24px;}
+.booking-perks{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.booking-perks li{font-size:13px;color:var(--gray1);display:flex;align-items:center;gap:10px;}
+.booking-perks li::before{content:'◆';color:var(--gold-solid);font-size:8px;}
+.booking-form-wrap{padding:60px 50px;background:var(--dark2);}
+@media(max-width:768px){.booking-form-wrap{padding:40px 24px;}}
+.booking-form-title{font-family:var(--font-display);font-size:28px;font-weight:700;margin-bottom:30px;}
+.bform-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.bform-full{grid-column:span 2;}
+@media(max-width:600px){.bform-grid{grid-template-columns:1fr;}.bform-full{grid-column:span 1;}}
+.pay-opts{display:flex;gap:12px;}
+.pay-opt{
+  flex:1;padding:18px;border:1px solid rgba(201,168,76,0.2);
+  cursor:pointer;text-align:center;transition:var(--trans);border-radius:2px;
+  font-size:12px;color:var(--gray1);font-weight:600;letter-spacing:1px;
+}
+.pay-opt.active{border-color:var(--gold-solid);background:rgba(201,168,76,0.06);color:var(--gold-solid);}
+.pay-opt:hover{border-color:var(--gold-solid);}
+
+/* ══════ MEMBERSHIP ══════ */
+#membership{background:var(--dark);}
+.mem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,168,76,0.08);}
+@media(max-width:1024px){.mem-grid{grid-template-columns:1fr;}}
+.mem-card{background:var(--dark);padding:50px 40px;position:relative;transition:var(--trans);}
+.mem-card.featured{background:var(--dark2);}
+.mem-tag{
+  position:absolute;top:24px;right:24px;
+  background:var(--gold);color:var(--black);
+  font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+  padding:5px 14px;
+}
+.mem-tier{font-size:10px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--gold-solid);margin-bottom:16px;}
+.mem-name{font-family:var(--font-display);font-size:32px;font-weight:800;margin-bottom:8px;}
+.mem-price{font-family:var(--font-display);font-size:52px;font-weight:900;line-height:1;}
+.mem-price-sub{font-size:13px;color:var(--gray1);margin-top:4px;margin-bottom:30px;}
+.mem-feats{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:40px;}
+.mem-feats li{font-size:14px;color:rgba(255,255,255,0.75);display:flex;align-items:center;gap:12px;}
+.mem-feats li .chk{color:var(--gold-solid);font-size:12px;}
+.mem-card:hover{background:rgba(201,168,76,0.04);}
+
+/* ══════ TESTIMONIALS ══════ */
+#testimonials{background:var(--black);}
+.testi-slider{position:relative;overflow:hidden;}
+.testi-track{display:flex;transition:transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);}
+.testi-slide{min-width:100%;padding:0 100px;}
+@media(max-width:768px){.testi-slide{padding:0 20px;}}
+.testi-inner{max-width:800px;margin:0 auto;text-align:center;}
+.testi-stars{color:var(--gold-solid);font-size:22px;letter-spacing:4px;margin-bottom:30px;}
+.testi-text{font-family:var(--font-serif);font-size:clamp(20px,2.5vw,28px);font-style:italic;color:rgba(255,255,255,0.85);line-height:1.6;margin-bottom:40px;}
+.testi-avatar{width:70px;height:70px;border-radius:50%;object-fit:cover;border:2px solid var(--gold-solid);margin:0 auto 14px;}
+.testi-name{font-weight:700;font-size:15px;margin-bottom:4px;}
+.testi-role{font-size:11px;letter-spacing:2px;color:var(--gold-solid);text-transform:uppercase;}
+.testi-controls{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:50px;}
+.testi-btn{width:50px;height:50px;border:1px solid rgba(201,168,76,0.3);background:none;color:var(--gold-solid);font-size:20px;cursor:pointer;transition:var(--trans);display:flex;align-items:center;justify-content:center;}
+.testi-btn:hover{background:var(--gold-solid);color:var(--black);}
+.testi-dots{display:flex;gap:8px;}
+.tdot{width:6px;height:6px;border-radius:50%;background:rgba(201,168,76,0.2);transition:all 0.3s;cursor:pointer;}
+.tdot.active{background:var(--gold-solid);width:24px;border-radius:3px;}
+
+/* ══════ FAQ ══════ */
+#faq{background:var(--dark);}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:1000px;margin:0 auto;}
+@media(max-width:768px){.faq-grid{grid-template-columns:1fr;}}
+.faq-item{border-bottom:1px solid rgba(201,168,76,0.1);padding:0;}
+.faq-q{
+  width:100%;padding:28px 0;background:none;border:none;color:var(--white);
+  font-family:var(--font-sans);font-size:15px;font-weight:600;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  cursor:pointer;transition:color 0.3s;text-align:left;
+}
+.faq-q:hover{color:var(--gold-solid);}
+.faq-icon{width:28px;height:28px;border:1px solid rgba(201,168,76,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--gold-solid);flex-shrink:0;transition:transform 0.4s;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.5s cubic-bezier(0.25,0.46,0.45,0.94);}
+.faq-a-inner{padding:0 0 24px;font-size:14px;color:var(--gray1);line-height:1.8;}
+.faq-item.open .faq-a{max-height:300px;}
+
+/* ══════ CONTACT ══════ */
+#contact{background:var(--black);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;}
+@media(max-width:1024px){.contact-grid{grid-template-columns:1fr;gap:50px;}}
+.contact-info-title{font-family:var(--font-display);font-size:36px;font-weight:800;margin-bottom:30px;}
+.cinfo-item{display:flex;gap:20px;margin-bottom:28px;align-items:flex-start;}
+.cinfo-icon{width:46px;height:46px;border:1px solid rgba(201,168,76,0.25);background:rgba(201,168,76,0.04);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.cinfo-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold-solid);margin-bottom:6px;}
+.cinfo-val{font-size:14px;color:var(--gray1);line-height:1.6;}
+.contact-map{width:100%;height:220px;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.12);display:flex;align-items:center;justify-content:center;margin-top:30px;}
+.contact-map-inner{text-align:center;color:var(--gray2);font-size:13px;}
+
+/* ══════ FOOTER ══════ */
+footer{background:var(--dark2);border-top:1px solid rgba(201,168,76,0.1);}
+.footer-main{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;padding:80px;}
+@media(max-width:1024px){.footer-main{grid-template-columns:1fr 1fr;gap:40px;padding:60px 40px;}}
+@media(max-width:600px){.footer-main{grid-template-columns:1fr;padding:40px 24px;}}
+.footer-brand{font-family:var(--font-display);font-size:32px;font-weight:900;letter-spacing:6px;margin-bottom:16px;}
+.footer-desc{font-size:14px;color:var(--gray1);line-height:1.8;margin-bottom:24px;}
+.footer-socials{display:flex;gap:10px;}
+.fsocial{width:40px;height:40px;border:1px solid rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--gray1);transition:var(--trans);text-decoration:none;}
+.fsocial:hover{border-color:var(--gold-solid);color:var(--gold-solid);background:rgba(201,168,76,0.06);}
+.footer-col h4{font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--gold-solid);margin-bottom:20px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col ul li a{color:var(--gray1);text-decoration:none;font-size:14px;transition:color 0.3s;}
+.footer-col ul li a:hover{color:var(--gold-solid);}
+.footer-bottom{padding:24px 80px;border-top:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+@media(max-width:768px){.footer-bottom{padding:20px 24px;}}
+.footer-bottom p{font-size:12px;color:var(--gray2);letter-spacing:1px;}
+
+/* ══════════════════════════════════════
+   ████ USER DASHBOARD ████
+══════════════════════════════════════ */
+#ud-page{background:var(--dark);min-height:100vh;}
+.ud-nav{
+  background:rgba(10,10,10,0.97);border-bottom:1px solid rgba(201,168,76,0.12);
+  padding:18px 50px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+}
+@media(max-width:768px){.ud-nav{padding:16px 20px;}}
+.ud-nav-brand{font-family:var(--font-display);font-size:22px;font-weight:900;letter-spacing:4px;}
+.ud-wrap{max-width:1200px;margin:0 auto;padding:50px 50px;}
+@media(max-width:768px){.ud-wrap{padding:30px 20px;}}
+.ud-greeting{margin-bottom:40px;}
+.ud-greeting h2{font-family:var(--font-display);font-size:36px;font-weight:800;margin-bottom:6px;}
+.ud-greeting p{color:var(--gray1);font-size:14px;}
+.ud-tabs{display:flex;gap:0;border-bottom:1px solid rgba(201,168,76,0.12);margin-bottom:40px;overflow-x:auto;}
+.udtab{
+  padding:16px 26px;cursor:pointer;font-size:11px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--gray2);
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  white-space:nowrap;transition:var(--trans);
+}
+.udtab.active{color:var(--gold-solid);border-bottom-color:var(--gold-solid);}
+.udtab-content{display:none;}
+.udtab-content.active{display:block;}
+.ud-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:30px;}
+@media(max-width:768px){.ud-stats{grid-template-columns:repeat(2,1fr);}}
+.ud-stat-card{background:rgba(255,255,255,0.02);border:1px solid rgba(201,168,76,0.1);padding:28px;transition:var(--trans);}
+.ud-stat-card:hover{border-color:rgba(201,168,76,0.3);}
+.ud-stat-n{font-family:var(--font-display);font-size:40px;font-weight:900;line-height:1;}
+.ud-stat-l{font-size:10px;letter-spacing:2px;color:var(--gray1);text-transform:uppercase;margin-top:6px;}
+.table-wrap{overflow-x:auto;border:1px solid rgba(201,168,76,0.1);}
+table{width:100%;border-collapse:collapse;}
+thead th{padding:14px 18px;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold-solid);text-align:left;background:rgba(201,168,76,0.04);border-bottom:1px solid rgba(201,168,76,0.1);}
+tbody td{padding:14px 18px;font-size:13px;color:rgba(255,255,255,0.8);border-bottom:1px solid rgba(255,255,255,0.03);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:rgba(201,168,76,0.02);}
+.queue-display{text-align:center;padding:60px 40px;border:1px solid rgba(201,168,76,0.15);}
+.queue-num{font-family:var(--font-display);font-size:120px;font-weight:900;line-height:1;animation:queuePulse 2s ease-in-out infinite;}
+@keyframes queuePulse{0%,100%{opacity:1;}50%{opacity:0.6;}}
+.queue-lbl{font-size:12px;letter-spacing:4px;color:var(--gray1);text-transform:uppercase;margin-top:10px;}
+
+/* ══════════════════════════════════════
+   ████ ADMIN PANEL ████
+══════════════════════════════════════ */
+#admin-page{background:#0A0A0A;min-height:100vh;display:none;}
+#admin-page.active{display:flex;}
+.admin-sidebar{
+  width:260px;flex-shrink:0;background:#0D0D0D;
+  border-right:1px solid rgba(201,168,76,0.1);
+  display:flex;flex-direction:column;
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+}
+@media(max-width:768px){
+  .admin-sidebar{position:fixed;left:-260px;z-index:9000;transition:left 0.3s;}
+  .admin-sidebar.open{left:0;}
+}
+.admin-logo{padding:30px 24px;border-bottom:1px solid rgba(201,168,76,0.1);text-align:center;}
+.admin-logo-name{font-family:var(--font-display);font-size:22px;font-weight:900;letter-spacing:4px;}
+.admin-logo-sub{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-solid);margin-top:4px;}
+.admin-nav{flex:1;padding:20px 0;}
+.anav-grp-lbl{font-size:9px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.2);padding:12px 22px 6px;}
+.anav-item{
+  display:flex;align-items:center;gap:14px;padding:13px 22px;
+  cursor:pointer;font-size:13px;color:rgba(255,255,255,0.5);
+  border-left:3px solid transparent;transition:var(--trans);
+}
+.anav-item:hover{background:rgba(201,168,76,0.04);color:var(--white);}
+.anav-item.active{background:rgba(201,168,76,0.06);color:var(--gold-solid);border-left-color:var(--gold-solid);}
+.anav-icon{font-size:16px;width:22px;text-align:center;}
+.anav-badge{margin-left:auto;background:var(--gold-solid);color:var(--black);font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;}
+.admin-logout-area{padding:18px;}
+.admin-main{flex:1;display:flex;flex-direction:column;overflow-y:auto;}
+.admin-topbar{
+  background:#0D0D0D;border-bottom:1px solid rgba(201,168,76,0.1);
+  padding:18px 34px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+}
+.admin-topbar-title{font-family:var(--font-display);font-size:22px;font-weight:700;}
+.admin-section{display:none;padding:34px;}
+.admin-section.active{display:block;}
+.admin-cards{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:28px;}
+@media(max-width:1200px){.admin-cards{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:768px){.admin-cards{grid-template-columns:repeat(2,1fr);}}
+.acard{
+  background:rgba(255,255,255,0.02);border:1px solid rgba(201,168,76,0.1);
+  padding:24px 20px;position:relative;overflow:hidden;transition:var(--trans);
+}
+.acard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold-solid),transparent);}
+.acard:hover{border-color:rgba(201,168,76,0.25);transform:translateY(-2px);}
+.acard-icon{font-size:24px;margin-bottom:14px;display:block;}
+.acard-n{font-family:var(--font-display);font-size:32px;font-weight:900;line-height:1;}
+.acard-l{font-size:10px;letter-spacing:2px;color:var(--gray1);text-transform:uppercase;margin-top:5px;}
+.atbl-wrap{background:rgba(255,255,255,0.01);border:1px solid rgba(201,168,76,0.1);overflow:hidden;}
+.atbl-head{padding:20px 24px;border-bottom:1px solid rgba(201,168,76,0.08);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.atbl-head h3{font-family:var(--font-display);font-size:18px;font-weight:700;}
+.search-box{display:flex;}
+.search-box input{background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.15);color:var(--white);padding:9px 16px;font-size:13px;outline:none;width:220px;font-family:var(--font-sans);}
+.search-box input:focus{border-color:var(--gold-solid);}
+.search-box button{padding:9px 14px;background:var(--gold-solid);color:var(--black);border:none;cursor:pointer;font-size:13px;}
+.action-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.chart-bars{display:flex;flex-direction:column;gap:14px;}
+.cbar{display:flex;align-items:center;gap:16px;}
+.cbar-label{width:130px;font-size:12px;color:var(--gray1);text-align:right;flex-shrink:0;}
+.cbar-track{flex:1;height:6px;background:rgba(255,255,255,0.05);border-radius:3px;overflow:hidden;}
+.cbar-fill{height:100%;background:linear-gradient(90deg,var(--g1),var(--g3));border-radius:3px;transition:width 1.2s cubic-bezier(0.25,0.46,0.45,0.94);}
+.cbar-val{width:80px;font-size:12px;font-weight:600;}
+.svc-mgmt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;}
+.smc{background:rgba(255,255,255,0.02);border:1px solid rgba(201,168,76,0.1);overflow:hidden;transition:var(--trans);}
+.smc:hover{border-color:rgba(201,168,76,0.3);}
+.smc img{width:100%;height:160px;object-fit:cover;}
+.smc-body{padding:18px;}
+.smc-name{font-family:var(--font-display);font-size:19px;font-weight:700;margin-bottom:4px;}
+.smc-price{font-size:22px;font-weight:800;margin-bottom:12px;}
+.ctrl-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+@media(max-width:1024px){.ctrl-grid{grid-template-columns:1fr;}}
+.ctrl-card{background:rgba(255,255,255,0.02);border:1px solid rgba(201,168,76,0.1);padding:28px;}
+.ctrl-card h3{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--gold-solid);margin-bottom:22px;}
+.notif-panel{background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.2);padding:24px;margin-bottom:24px;}
+.notif-panel h3{font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:14px;color:var(--gold-solid);}
+.notif-select{margin-bottom:12px;}
+.dash-bottom{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px;}
+@media(max-width:1024px){.dash-bottom{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-brand">NOIR LUXE</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <div class="loader-text">Preparing your luxury experience...</div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-wrap"></div>
+
+<!-- GENERIC MODAL -->
+<div class="modal-bg" id="genericModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- SERVICE MODAL -->
+<div class="modal-bg" id="svcModal">
+  <div class="modal-box" style="max-width:660px;">
+    <button class="modal-close" onclick="closeSvcModal()">✕</button>
+    <div class="modal-title" id="svcModalTitle">Add Service</div>
+    <div class="ctrl-grid">
+      <div class="fg"><label>Service Name *</label><input type="text" id="svcName" placeholder="e.g. Balayage Color"></div>
+      <div class="fg"><label>Category</label><input type="text" id="svcCat" placeholder="e.g. Hair"></div>
+      <div class="fg"><label>Price (₹) *</label><input type="number" id="svcPrice" placeholder="2500"></div>
+      <div class="fg"><label>Duration</label><input type="text" id="svcDur" placeholder="60 min"></div>
+      <div class="fg" style="grid-column:span 2"><label>Image URL *</label><input type="text" id="svcImg" placeholder="https://images.unsplash.com/..."></div>
+      <div class="fg" style="grid-column:span 2"><label>Description</label><textarea id="svcDesc" rows="3" placeholder="Describe this service..."></textarea></div>
+    </div>
+    <input type="hidden" id="svcEditId">
+    <div style="display:flex;gap:12px;margin-top:8px;">
+      <button class="btn btn-primary btn-sm" onclick="saveService()">Save Service</button>
+      <button class="btn btn-secondary btn-sm" onclick="closeSvcModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- USER HISTORY MODAL -->
+<div class="modal-bg" id="userHistModal">
+  <div class="modal-box" style="max-width:720px;width:100%;">
+    <button class="modal-close" onclick="document.getElementById('userHistModal').classList.remove('open')">✕</button>
+    <div class="modal-title" id="userHistTitle">Booking History</div>
+    <div class="table-wrap" style="margin-top:16px;"><table><thead><tr><th>Service</th><th>Date</th><th>Time</th><th>Status</th><th>Payment</th></tr></thead><tbody id="userHistBody"></tbody></table></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     LOGIN PAGE
+══════════════════════════════════════ -->
+<div id="login-page" class="page active">
+  <div class="login-left">
+    <div class="login-left-img"></div>
+    <div class="login-left-content">
+      <div class="login-left-quote">"True luxury is not about how much you spend — it's about how deeply you feel transformed."</div>
+      <div class="login-left-author">◆ NOIR LUXE Philosophy</div>
+    </div>
+  </div>
+  <div class="login-right">
+    <div style="width:100%;max-width:380px;">
+      <div class="login-logo-text shimmer">NOIR</div>
+      <div class="login-logo-sub">Premium Salon & Wellness</div>
+      <div class="login-tabs">
+        <div class="ltab active" onclick="switchLoginTab('in')">Sign In</div>
+        <div class="ltab" onclick="switchLoginTab('up')">Register</div>
+      </div>
+      <div id="lform-in">
+        <div class="l-err" id="lin-err"></div>
+        <div class="l-ok" id="lin-ok"></div>
+        <div class="fg"><label>Email / ID</label><input id="lin-email" type="text" placeholder="your@email.com" autocomplete="off"></div>
+        <div class="fg"><label>Password</label><input id="lin-pass" type="password" placeholder="••••••••"></div>
+        <button class="btn btn-primary" style="width:100%;margin-top:4px;" onclick="doLogin()">Sign In to Your Account</button>
+        <p style="text-align:center;color:var(--gray2);font-size:13px;margin-top:18px;">No account? <span style="color:var(--gold-solid);cursor:pointer;" onclick="switchLoginTab('up')">Register free →</span></p>
+      </div>
+      <div id="lform-up" style="display:none;">
+        <div class="l-err" id="lup-err"></div>
+        <div class="l-ok" id="lup-ok"></div>
+        <div class="fg"><label>Full Name</label><input id="lup-name" type="text" placeholder="Your name"></div>
+        <div class="fg"><label>Email</label><input id="lup-email" type="email" placeholder="your@email.com"></div>
+        <div class="fg"><label>Phone</label><input id="lup-phone" type="tel" placeholder="+91 98765 43210"></div>
+        <div class="fg"><label>Password</label><input id="lup-pass" type="password" placeholder="Min 6 characters"></div>
+        <button class="btn btn-primary" style="width:100%;margin-top:4px;" onclick="doRegister()">Create Account</button>
+        <p style="text-align:center;color:var(--gray2);font-size:13px;margin-top:18px;">Already registered? <span style="color:var(--gold-solid);cursor:pointer;" onclick="switchLoginTab('in')">Sign in →</span></p>
+      </div>
+      <div class="guest-link">Or <span onclick="showSite()">browse as guest →</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MAIN SITE
+══════════════════════════════════════ -->
+<div id="site-page" class="page">
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="#hero" class="nav-logo" onclick="scrollS('hero')">NOIR</a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="scrollS('about')">About</a></li>
+    <li><a href="#" onclick="scrollS('services')">Services</a></li>
+    <li><a href="#" onclick="scrollS('team')">Team</a></li>
+    <li><a href="#" onclick="scrollS('gallery')">Gallery</a></li>
+    <li><a href="#" onclick="scrollS('booking')">Book</a></li>
+    <li><a href="#" onclick="scrollS('membership')">Membership</a></li>
+    <li><a href="#" onclick="scrollS('contact')">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <button class="btn btn-primary btn-sm" id="navAccBtn" onclick="navAccClick()">My Account</button>
+    <div class="hamburger" onclick="toggleMobNav()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mobNav">
+  <button class="mob-nav-close" onclick="toggleMobNav()">✕</button>
+  <a href="#" onclick="scrollS('about');toggleMobNav()">About</a>
+  <a href="#" onclick="scrollS('services');toggleMobNav()">Services</a>
+  <a href="#" onclick="scrollS('team');toggleMobNav()">Team</a>
+  <a href="#" onclick="scrollS('gallery');toggleMobNav()">Gallery</a>
+  <a href="#" onclick="scrollS('booking');toggleMobNav()">Book Now</a>
+  <a href="#" onclick="scrollS('membership');toggleMobNav()">Membership</a>
+  <a href="#" onclick="scrollS('contact');toggleMobNav()">Contact</a>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap" id="tickerWrap" style="margin-top:0;">
+  <div class="ticker-inner" id="tickerInner"></div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-left-line"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span id="heroBadgeTxt">Established 2015 &nbsp;·&nbsp; Award-Winning Luxury Salon</span></div>
+    <h1 class="hero-h1">
+      <span class="hero-h1-line">Redefine</span>
+      <span class="hero-h1-line gold-text">Your Beauty</span>
+      <span class="hero-h1-line">Standard.</span>
+    </h1>
+    <p class="hero-p" id="heroSubTxt">Experience the pinnacle of luxury grooming and wellness, where artistry meets indulgence in every precise, personalised treatment.</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary" onclick="scrollS('booking')">Reserve Your Session</button>
+      <button class="btn btn-secondary" onclick="scrollS('services')">Explore Services</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num gold-text" data-count="12">0</div><div class="hero-stat-label">K+ Happy Clients</div></div>
+    <div class="hero-stat"><div class="hero-stat-num gold-text" data-count="45">0</div><div class="hero-stat-label">Expert Stylists</div></div>
+    <div class="hero-stat"><div class="hero-stat-num gold-text" data-count="8">0</div><div class="hero-stat-label">Years of Excellence</div></div>
+  </div>
+  <div class="hero-scroll-cue" onclick="scrollS('about')">
+    <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+    <div class="scroll-text">Scroll</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-div">
+  <div class="marquee-inner">
+    <span class="marquee-word">Luxury</span><span class="marquee-word filled">·</span>
+    <span class="marquee-word">Precision</span><span class="marquee-word filled">·</span>
+    <span class="marquee-word">Elegance</span><span class="marquee-word filled">·</span>
+    <span class="marquee-word">Excellence</span><span class="marquee-word filled">·</span>
+    <span class="marquee-word">Indulgence</span><span class="marquee-word filled">·</span>
+    <span class="marquee-word">Luxury</span><span class="marquee-word filled">·</span>
+    <span class="marquee-word">Precision</span><span class="marquee-word filled">·</span>
+    <span class="marquee-word">Elegance</span><span class="marquee-word filled">·</span>
+    <span class="marquee-word">Excellence</span><span class="marquee-word filled">·</span>
+    <span class="marquee-word">Indulgence</span><span class="marquee-word filled">·</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about" style="background:var(--dark);">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal-left">
+      <div class="about-bg-text">LUXE</div>
+      <img class="about-img-main" src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=900&q=85" alt="Salon Interior" onerror="this.src='https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?w=900'">
+      <img class="about-img-float" src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=85" alt="Styling" onerror="this.src='https://images.pexels.com/photos/3992874/pexels-photo-3992874.jpeg?w=600'">
+    </div>
+    <div class="about-text reveal-right">
+      <div class="section-tag">Our Legacy</div>
+      <h2 class="section-title">Where <span class="gold-text">Artistry</span><br>Meets Luxury</h2>
+      <div class="divider-gold"></div>
+      <p>Founded in 2015 with a singular vision — to bring an uncompromising world-class luxury beauty experience to those who demand only the finest. Every detail in our salon is curated to perfection.</p>
+      <p>Our master stylists trained at the world's premier academies in Milan, Paris and New York bring globally acclaimed techniques to your personal transformation journey.</p>
+      <p>From the moment you arrive, you are enveloped in an atmosphere of refined elegance — where every treatment is a bespoke experience crafted exclusively for you.</p>
+      <div class="about-stats">
+        <div class="astat"><div class="astat-num gold-text" data-count="12">0</div><div class="astat-lbl">Thousand Clients</div></div>
+        <div class="astat"><div class="astat-num gold-text" data-count="45">0</div><div class="astat-lbl">Expert Stylists</div></div>
+        <div class="astat"><div class="astat-num gold-text" data-count="8">0</div><div class="astat-lbl">Years of Excellence</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section-sm" id="why" style="background:var(--black);">
+  <div style="text-align:center;margin-bottom:60px;" class="reveal">
+    <div class="section-tag" style="justify-content:center;">Why Choose Us</div>
+    <h2 class="section-title">The <span class="gold-text">NOIR</span> Difference</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal" data-delay="100">
+      <span class="why-icon">✦</span>
+      <div class="why-title">Master Artisans</div>
+      <div class="why-desc">Every stylist is a trained master with international certifications and years of elite salon experience.</div>
+    </div>
+    <div class="why-card reveal" data-delay="200">
+      <span class="why-icon">◈</span>
+      <div class="why-title">Luxury Products Only</div>
+      <div class="why-desc">We exclusively use Kerastase, Olaplex, La Mer, and other world-class premium product lines.</div>
+    </div>
+    <div class="why-card reveal" data-delay="300">
+      <span class="why-icon">❋</span>
+      <div class="why-title">Bespoke Treatments</div>
+      <div class="why-desc">Every service is fully customised to your unique hair type, skin tone and personal aesthetic vision.</div>
+    </div>
+    <div class="why-card reveal" data-delay="400">
+      <span class="why-icon">◉</span>
+      <div class="why-title">Private Suites</div>
+      <div class="why-desc">Experience ultimate privacy and exclusivity in our dedicated private treatment suites.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services" style="background:var(--dark);">
+  <div class="svc-intro">
+    <div class="reveal-left">
+      <div class="section-tag">What We Offer</div>
+      <h2 class="section-title">Our <span class="gold-text">Premium</span><br>Services</h2>
+    </div>
+    <div class="reveal-right">
+      <div class="divider-gold"></div>
+      <p class="section-sub">Each service is a masterclass in precision, crafted by our world-class team using only the finest products and techniques available.</p>
+      <button class="btn btn-secondary btn-sm" style="margin-top:24px;" onclick="scrollS('booking')">Book Any Service →</button>
+    </div>
+  </div>
+  <div class="svc-grid" id="svcGrid"></div>
+</section>
+
+<!-- TEAM -->
+<section class="section" id="team" style="background:var(--black);">
+  <div style="text-align:center;margin-bottom:70px;" class="reveal">
+    <div class="section-tag" style="justify-content:center;">Meet The Artists</div>
+    <h2 class="section-title">Our <span class="gold-text">Elite</span> Team</h2>
+    <div class="divider-gold" style="margin:24px auto;"></div>
+    <p class="section-sub" style="margin:0 auto;">Masters of their craft, trained at the world's finest academies.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal" data-delay="100">
+      <img class="team-img" src="https://images.unsplash.com/photo-1559599101-f09722fb4948?w=600&q=85" alt="Stylist" onerror="this.src='https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?w=600'">
+      <div class="team-info"><div class="team-name">Aisha Kapoor</div><div class="team-role">Creative Director</div></div>
+      <div class="team-overlay"><div class="team-social"><div class="tsocial">in</div><div class="tsocial">ig</div></div></div>
+    </div>
+    <div class="team-card reveal" data-delay="200">
+      <img class="team-img" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=85" alt="Stylist" onerror="this.src='https://images.pexels.com/photos/3992874/pexels-photo-3992874.jpeg?w=600'">
+      <div class="team-info"><div class="team-name">Rajan Mehta</div><div class="team-role">Master Colorist</div></div>
+      <div class="team-overlay"><div class="team-social"><div class="tsocial">in</div><div class="tsocial">ig</div></div></div>
+    </div>
+    <div class="team-card reveal" data-delay="300">
+      <img class="team-img" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=85" alt="Stylist" onerror="this.src='https://images.pexels.com/photos/3764568/pexels-photo-3764568.jpeg?w=600'">
+      <div class="team-info"><div class="team-name">Priya Nair</div><div class="team-role">Spa Therapist</div></div>
+      <div class="team-overlay"><div class="team-social"><div class="tsocial">in</div><div class="tsocial">ig</div></div></div>
+    </div>
+    <div class="team-card reveal" data-delay="400">
+      <img class="team-img" src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&q=85" alt="Stylist" onerror="this.src='https://images.pexels.com/photos/3757942/pexels-photo-3757942.jpeg?w=600'">
+      <div class="team-info"><div class="team-name">Vikram Sinha</div><div class="team-role">Grooming Specialist</div></div>
+      <div class="team-overlay"><div class="team-social"><div class="tsocial">in</div><div class="tsocial">ig</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery" style="background:var(--dark);">
+  <div style="text-align:center;margin-bottom:70px;" class="reveal">
+    <div class="section-tag" style="justify-content:center;">Our Work</div>
+    <h2 class="section-title">Beauty <span class="gold-text">Gallery</span></h2>
+    <div class="divider-gold" style="margin:24px auto;"></div>
+  </div>
+  <div class="gallery-masonry" id="galGrid">
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?w=900&q=85" alt="g1" onerror="this.src='https://images.pexels.com/photos/3992874/pexels-photo-3992874.jpeg?w=900'"></div>
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=85" alt="g2" onerror="this.src='https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?w=600'"></div>
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&q=85" alt="g3" onerror="this.src='https://images.pexels.com/photos/3764568/pexels-photo-3764568.jpeg?w=600'"></div>
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=600&q=85" alt="g4" onerror="this.src='https://images.pexels.com/photos/3757942/pexels-photo-3757942.jpeg?w=600'"></div>
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=85" alt="g5" onerror="this.src='https://images.pexels.com/photos/3985329/pexels-photo-3985329.jpeg?w=600'"></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="section" id="booking" style="background:var(--black);">
+  <div style="text-align:center;margin-bottom:70px;" class="reveal">
+    <div class="section-tag" style="justify-content:center;">Reserve Your Experience</div>
+    <h2 class="section-title">Book an <span class="gold-text">Appointment</span></h2>
+    <div class="divider-gold" style="margin:24px auto;"></div>
+  </div>
+  <div class="booking-wrap reveal">
+    <div class="booking-left">
+      <div class="booking-left-overlay"></div>
+      <div class="booking-left-content">
+        <h3>Your Luxury<br><span class="gold-text">Awaits</span></h3>
+        <p>Every visit to NOIR is a journey into elevated beauty. We craft each session exclusively around you.</p>
+        <ul class="booking-perks">
+          <li>Complimentary welcome beverage</li>
+          <li>Personalised consultation included</li>
+          <li>Premium product trial samples</li>
+          <li>Digital booking confirmation</li>
+          <li>Queue number assigned instantly</li>
+          <li>Browser push notifications</li>
+        </ul>
+      </div>
+    </div>
+    <div class="booking-form-wrap">
+      <div class="booking-form-title">Reserve Your <span class="gold-text">Appointment</span></div>
+      <div class="bform-grid">
+        <div class="fg"><label>Full Name *</label><input id="bk-name" type="text" placeholder="Your full name"></div>
+        <div class="fg"><label>Phone Number *</label><input id="bk-phone" type="tel" placeholder="+91 98765 43210"></div>
+        <div class="fg"><label>Email</label><input id="bk-email" type="email" placeholder="your@email.com"></div>
+        <div class="fg"><label>Select Service *</label><select id="bk-service"><option value="">— Choose Service —</option></select></div>
+        <div class="fg"><label>Preferred Date *</label><input id="bk-date" type="date"></div>
+        <div class="fg"><label>Preferred Time *</label>
+          <select id="bk-time">
+            <option value="">— Choose Time —</option>
+            <option>09:00 AM</option><option>09:30 AM</option><option>10:00 AM</option><option>10:30 AM</option>
+            <option>11:00 AM</option><option>11:30 AM</option><option>12:00 PM</option><option>12:30 PM</option>
+            <option>01:00 PM</option><option>01:30 PM</option><option>02:00 PM</option><option>02:30 PM</option>
+            <option>03:00 PM</option><option>03:30 PM</option><option>04:00 PM</option><option>04:30 PM</option>
+            <option>05:00 PM</option><option>05:30 PM</option><option>06:00 PM</option><option>06:30 PM</option>
+            <option>07:00 PM</option>
+          </select>
+        </div>
+        <div class="fg bform-full"><label>Special Requests</label><textarea id="bk-notes" rows="3" placeholder="Any special requests or notes..."></textarea></div>
+        <div class="fg bform-full">
+          <label>Payment Option *</label>
+          <div class="pay-opts">
+            <div class="pay-opt active" id="payNowBtn" onclick="setPay('now')">💳 Pay Now Online</div>
+            <div class="pay-opt" id="payLaterBtn" onclick="setPay('later')">🏪 Pay at Salon</div>
+          </div>
+        </div>
+        <div class="bform-full">
+          <button class="btn btn-primary" style="width:100%;padding:20px;" onclick="submitBooking()">Confirm Appointment →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section class="section" id="membership" style="background:var(--dark);">
+  <div style="text-align:center;margin-bottom:70px;" class="reveal">
+    <div class="section-tag" style="justify-content:center;">Exclusive Access</div>
+    <h2 class="section-title">Membership <span class="gold-text">Plans</span></h2>
+    <div class="divider-gold" style="margin:24px auto;"></div>
+    <p class="section-sub" style="margin:0 auto;">Unlock privileges, discounts and priority booking with our exclusive membership tiers.</p>
+  </div>
+  <div class="mem-grid">
+    <div class="mem-card reveal" data-delay="100">
+      <div class="mem-tier">Silver</div>
+      <div class="mem-name">Essential</div>
+      <div class="mem-price gold-text">₹2,999</div>
+      <div class="mem-price-sub">per month</div>
+      <ul class="mem-feats">
+        <li><span class="chk">◆</span> 10% discount on all services</li>
+        <li><span class="chk">◆</span> Priority booking access</li>
+        <li><span class="chk">◆</span> 1 free haircut per month</li>
+        <li><span class="chk">◆</span> Complimentary welcome drink</li>
+        <li><span class="chk">◆</span> Birthday special discount</li>
+      </ul>
+      <button class="btn btn-secondary" style="width:100%;" onclick="scrollS('contact')">Get Started</button>
+    </div>
+    <div class="mem-card featured reveal" data-delay="200">
+      <div class="mem-tag">Most Popular</div>
+      <div class="mem-tier">Gold</div>
+      <div class="mem-name">Prestige</div>
+      <div class="mem-price gold-text">₹6,999</div>
+      <div class="mem-price-sub">per month</div>
+      <ul class="mem-feats">
+        <li><span class="chk">◆</span> 25% discount on all services</li>
+        <li><span class="chk">◆</span> VIP priority booking</li>
+        <li><span class="chk">◆</span> 2 free services per month</li>
+        <li><span class="chk">◆</span> Private suite access</li>
+        <li><span class="chk">◆</span> Complimentary spa add-on</li>
+        <li><span class="chk">◆</span> Personal stylist consultation</li>
+      </ul>
+      <button class="btn btn-primary" style="width:100%;" onclick="scrollS('contact')">Get Started</button>
+    </div>
+    <div class="mem-card reveal" data-delay="300">
+      <div class="mem-tier">Platinum</div>
+      <div class="mem-name">Royal</div>
+      <div class="mem-price gold-text">₹14,999</div>
+      <div class="mem-price-sub">per month</div>
+      <ul class="mem-feats">
+        <li><span class="chk">◆</span> 40% discount on all services</li>
+        <li><span class="chk">◆</span> Instant same-day booking</li>
+        <li><span class="chk">◆</span> Unlimited services</li>
+        <li><span class="chk">◆</span> Dedicated personal stylist</li>
+        <li><span class="chk">◆</span> At-home service option</li>
+        <li><span class="chk">◆</span> Annual luxury hamper gift</li>
+      </ul>
+      <button class="btn btn-secondary" style="width:100%;" onclick="scrollS('contact')">Get Started</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials" style="background:var(--black);">
+  <div style="text-align:center;margin-bottom:70px;" class="reveal">
+    <div class="section-tag" style="justify-content:center;">Client Stories</div>
+    <h2 class="section-title">Words of <span class="gold-text">Praise</span></h2>
+    <div class="divider-gold" style="margin:24px auto;"></div>
+  </div>
+  <div class="testi-slider" id="testiSlider">
+    <div class="testi-track" id="testiTrack">
+      <div class="testi-slide">
+        <div class="testi-inner">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-text">"Walking into NOIR felt like entering a different world entirely. The precision haircut I received was unlike anything I've experienced in 15 years of salon visits. Pure, unadulterated luxury."</div>
+          <img class="testi-avatar" src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&q=85" alt="Client" onerror="this.style.display='none'">
+          <div class="testi-name">Priya Sharma</div>
+          <div class="testi-role">Marketing Director, Hyderabad</div>
+        </div>
+      </div>
+      <div class="testi-slide">
+        <div class="testi-inner">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-text">"My bridal package at NOIR was the single best decision I made for my wedding day. Every detail was perfection. The team is extraordinarily talented and professional."</div>
+          <img class="testi-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=85" alt="Client" onerror="this.style.display='none'">
+          <div class="testi-name">Ananya Patel</div>
+          <div class="testi-role">Entrepreneur, Bangalore</div>
+        </div>
+      </div>
+      <div class="testi-slide">
+        <div class="testi-inner">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-text">"The signature spa massage was transcendent. I left feeling like a completely different person. NOIR has genuinely redefined what luxury means to me. I visit every month."</div>
+          <img class="testi-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=85" alt="Client" onerror="this.style.display='none'">
+          <div class="testi-name">Rahul Mehta</div>
+          <div class="testi-role">Tech Executive, Mumbai</div>
+        </div>
+      </div>
+      <div class="testi-slide">
+        <div class="testi-inner">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-text">"The Gold membership has been the best investment I've made this year. Priority booking, incredible discounts and the private suite experience — absolutely worth every rupee."</div>
+          <img class="testi-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=85" alt="Client" onerror="this.style.display='none'">
+          <div class="testi-name">Meera Krishnan</div>
+          <div class="testi-role">Fashion Designer, Chennai</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="testi-controls">
+    <button class="testi-btn" onclick="testiPrev()">←</button>
+    <div class="testi-dots" id="testiDots"></div>
+    <button class="testi-btn" onclick="testiNext()">→</button>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" style="background:var(--dark);">
+  <div style="text-align:center;margin-bottom:70px;" class="reveal">
+    <div class="section-tag" style="justify-content:center;">FAQ</div>
+    <h2 class="section-title">Frequently Asked <span class="gold-text">Questions</span></h2>
+    <div class="divider-gold" style="margin:24px auto;"></div>
+  </div>
+  <div class="faq-grid" id="faqGrid"></div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact" style="background:var(--black);">
+  <div class="contact-grid">
+    <div class="reveal-left">
+      <div class="section-tag">Find Us</div>
+      <div class="contact-info-title">Visit <span class="gold-text">NOIR</span><br>In Person</div>
+      <p class="section-sub" id="contactDesc">We'd love to welcome you. Walk in or book an appointment for your personalised luxury experience.</p>
+      <div style="margin-top:36px;">
+        <div class="cinfo-item"><div class="cinfo-icon">📍</div><div><div class="cinfo-label">Location</div><div class="cinfo-val" id="cAddr">42 Gold Avenue, Banjara Hills, Hyderabad — 500034</div></div></div>
+        <div class="cinfo-item"><div class="cinfo-icon">📞</div><div><div class="cinfo-label">Phone</div><div class="cinfo-val" id="cPhone">+91 98765 43210 | +91 87654 32109</div></div></div>
+        <div class="cinfo-item"><div class="cinfo-icon">📧</div><div><div class="cinfo-label">Email</div><div class="cinfo-val" id="cEmail">hello@noirluxe.com</div></div></div>
+        <div class="cinfo-item"><div class="cinfo-icon">🕐</div><div><div class="cinfo-label">Hours</div><div class="cinfo-val" id="cHours">Mon–Sat: 9:00 AM–9:00 PM &nbsp;|&nbsp; Sun: 10:00 AM–7:00 PM</div></div></div>
+      </div>
+      <div class="contact-map"><div class="contact-map-inner"><div style="font-size:30px;margin-bottom:8px;">📌</div><div>42 Gold Avenue, Banjara Hills, Hyderabad</div></div></div>
+    </div>
+    <div class="reveal-right">
+      <div style="font-family:var(--font-display);font-size:26px;font-weight:700;margin-bottom:28px;">Send a <span class="gold-text">Message</span></div>
+      <div class="fg"><label>Your Name</label><input id="ct-name" type="text" placeholder="Full name"></div>
+      <div class="fg"><label>Email</label><input id="ct-email" type="email" placeholder="Email address"></div>
+      <div class="fg"><label>Phone</label><input id="ct-phone" type="tel" placeholder="Phone number"></div>
+      <div class="fg"><label>Message</label><textarea id="ct-msg" rows="5" placeholder="Tell us how we can help..."></textarea></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="sendMsg()">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div>
+      <div class="footer-brand gold-text">NOIR</div>
+      <div class="footer-desc">Premium luxury salon and wellness destination, dedicated to transforming beauty standards since 2015.</div>
+      <div class="footer-socials">
+        <a class="fsocial" href="#">f</a><a class="fsocial" href="#">in</a>
+        <a class="fsocial" href="#">ig</a><a class="fsocial" href="#">yt</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Services</h4><ul>
+      <li><a href="#">Haircut & Styling</a></li><li><a href="#">Beard Grooming</a></li>
+      <li><a href="#">Luxury Facial</a></li><li><a href="#">Spa & Massage</a></li>
+      <li><a href="#">Hair Coloring</a></li><li><a href="#">Bridal Package</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Navigation</h4><ul>
+      <li><a href="#" onclick="scrollS('about')">About Us</a></li>
+      <li><a href="#" onclick="scrollS('gallery')">Gallery</a></li>
+      <li><a href="#" onclick="scrollS('membership')">Membership</a></li>
+      <li><a href="#" onclick="scrollS('booking')">Book Now</a></li>
+      <li><a href="#" onclick="showPage('login-page')">Login</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul>
+      <li><a href="#">42 Gold Ave, Hyderabad</a></li>
+      <li><a href="#">+91 98765 43210</a></li>
+      <li><a href="#">hello@noirluxe.com</a></li>
+      <li><a href="#">Mon–Sat: 9AM–9PM</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 NOIR LUXE Salon. All Rights Reserved.</p>
+    <p style="color:var(--gold-solid);letter-spacing:2px;font-size:11px;">CRAFTED WITH EXCELLENCE</p>
+  </div>
+</footer>
+
+</div><!-- end site-page -->
+
+<!-- ══════════════════════════════════════
+     USER DASHBOARD
+══════════════════════════════════════ -->
+<div id="ud-page" class="page">
+  <nav class="ud-nav">
+    <div class="ud-nav-brand gold-text">NOIR</div>
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <span style="font-size:13px;color:var(--gray1);">Welcome, <span id="udName" style="color:var(--gold-solid);font-weight:600;"></span></span>
+      <button class="btn btn-ghost btn-sm" onclick="showSite()">← Site</button>
+      <button class="btn btn-primary btn-sm" onclick="doLogout()">Logout</button>
+    </div>
+  </nav>
+  <div class="ud-wrap">
+    <div class="ud-greeting">
+      <h2>Your <span class="gold-text">Dashboard</span></h2>
+      <p id="udSubtext">Manage your bookings, payments and queue status.</p>
+    </div>
+    <div class="ud-tabs">
+      <div class="udtab active" onclick="udTab('overview')">Overview</div>
+      <div class="udtab" onclick="udTab('bookings')">My Bookings</div>
+      <div class="udtab" onclick="udTab('payments')">Payments</div>
+      <div class="udtab" onclick="udTab('queue')">Queue Status</div>
+      <div class="udtab" onclick="udTab('newbook')">New Booking</div>
+    </div>
+    <!-- OVERVIEW -->
+    <div class="udtab-content active" id="udt-overview">
+      <div class="ud-stats" id="udStats"></div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Service</th><th>Date</th><th>Time</th><th>Status</th><th>Payment</th></tr></thead>
+        <tbody id="udRecentTbl"></tbody></table>
+      </div>
+    </div>
+    <!-- BOOKINGS -->
+    <div class="udtab-content" id="udt-bookings">
+      <div class="table-wrap"><table><thead><tr><th>#</th><th>Service</th><th>Date</th><th>Time</th><th>Amount</th><th>Status</th><th>Payment</th></tr></thead>
+      <tbody id="udAllTbl"></tbody></table></div>
+    </div>
+    <!-- PAYMENTS -->
+    <div class="udtab-content" id="udt-payments">
+      <div id="udPaySummary" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;"></div>
+      <div class="table-wrap"><table><thead><tr><th>Service</th><th>Date</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead>
+      <tbody id="udPayTbl"></tbody></table></div>
+    </div>
+    <!-- QUEUE -->
+    <div class="udtab-content" id="udt-queue">
+      <div id="udQueueWrap" style="max-width:500px;margin:0 auto;"></div>
+    </div>
+    <!-- NEW BOOKING -->
+    <div class="udtab-content" id="udt-newbook">
+      <div style="max-width:680px;">
+        <div style="font-family:var(--font-display);font-size:26px;font-weight:700;margin-bottom:28px;">Book New <span class="gold-text">Appointment</span></div>
+        <div style="background:rgba(255,255,255,0.01);border:1px solid rgba(201,168,76,0.1);padding:36px;">
+          <div class="bform-grid">
+            <div class="fg"><label>Full Name</label><input id="udbk-name" type="text"></div>
+            <div class="fg"><label>Phone</label><input id="udbk-phone" type="tel"></div>
+            <div class="fg"><label>Service *</label><select id="udbk-svc"><option value="">Choose service</option></select></div>
+            <div class="fg"><label>Date *</label><input id="udbk-date" type="date"></div>
+            <div class="fg bform-full"><label>Time *</label>
+              <select id="udbk-time">
+                <option>09:00 AM</option><option>09:30 AM</option><option>10:00 AM</option><option>10:30 AM</option>
+                <option>11:00 AM</option><option>11:30 AM</option><option>12:00 PM</option><option>01:00 PM</option>
+                <option>02:00 PM</option><option>03:00 PM</option><option>04:00 PM</option><option>05:00 PM</option>
+                <option>06:00 PM</option><option>07:00 PM</option>
+              </select>
+            </div>
+            <div class="fg bform-full">
+              <div class="pay-opts">
+                <div class="pay-opt active" id="udPayNowBtn" onclick="setUdPay('now')">💳 Pay Now</div>
+                <div class="pay-opt" id="udPayLaterBtn" onclick="setUdPay('later')">🏪 Pay Later</div>
+              </div>
+            </div>
+            <div class="bform-full"><button class="btn btn-primary" style="width:100%;padding:18px;" onclick="udSubmitBook()">Confirm Booking →</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ADMIN PANEL
+══════════════════════════════════════ -->
+<div id="admin-page" class="page">
+  <div class="admin-sidebar" id="adminSidebar">
+    <div class="admin-logo">
+      <div class="admin-logo-name gold-text">NOIR</div>
+      <div class="admin-logo-sub">Admin Panel</div>
+    </div>
+    <div class="admin-nav">
+      <div class="anav-grp-lbl">Main</div>
+      <div class="anav-item active" onclick="aSection('dashboard')"><span class="anav-icon">📊</span>Dashboard</div>
+      <div class="anav-grp-lbl">Management</div>
+      <div class="anav-item" onclick="aSection('bookings')"><span class="anav-icon">📅</span>Bookings<span class="anav-badge" id="aBadge">0</span></div>
+      <div class="anav-item" onclick="aSection('payments')"><span class="anav-icon">💰</span>Payments</div>
+      <div class="anav-item" onclick="aSection('services')"><span class="anav-icon">✂️</span>Services</div>
+      <div class="anav-item" onclick="aSection('users')"><span class="anav-icon">👥</span>Users</div>
+      <div class="anav-grp-lbl">Controls</div>
+      <div class="anav-item" onclick="aSection('website')"><span class="anav-icon">🌐</span>Website Control</div>
+      <div class="anav-item" onclick="aSection('reports')"><span class="anav-icon">📈</span>Reports</div>
+      <div class="anav-item" onclick="aSection('notifications')"><span class="anav-icon">🔔</span>Notifications</div>
+    </div>
+    <div class="admin-logout-area">
+      <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="doLogout()">🚪 Logout</button>
+    </div>
+  </div>
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <button style="background:none;border:none;color:var(--gold-solid);font-size:22px;cursor:pointer;display:none;" id="aSidebarBtn" onclick="document.getElementById('adminSidebar').classList.toggle('open')">☰</button>
+        <div class="admin-topbar-title" id="aPageTitle">Dashboard</div>
+      </div>
+      <span style="font-size:12px;color:var(--gray1);">Logged as: <span style="color:var(--gold-solid);">dev@80024</span></span>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="admin-section active" id="as-dashboard">
+      <div class="admin-cards" id="aCards"></div>
+      <div class="dash-bottom">
+        <div class="atbl-wrap">
+          <div class="atbl-head"><h3>Recent Bookings</h3></div>
+          <table><thead><tr><th>Client</th><th>Service</th><th>Date</th><th>Status</th></tr></thead><tbody id="aRecentBk"></tbody></table>
+        </div>
+        <div class="atbl-wrap">
+          <div class="atbl-head"><h3>Today's Schedule</h3></div>
+          <table><thead><tr><th>Time</th><th>Client</th><th>Service</th></tr></thead><tbody id="aTodaySched"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOKINGS -->
+    <div class="admin-section" id="as-bookings">
+      <div class="atbl-wrap">
+        <div class="atbl-head">
+          <h3>All Bookings</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <div class="search-box"><input id="bkSearch" placeholder="Search..." oninput="renderAdminBk()"><button onclick="renderAdminBk()">🔍</button></div>
+            <select id="bkFilter" onchange="renderAdminBk()" style="background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.15);color:var(--white);padding:9px 12px;font-size:12px;outline:none;">
+              <option value="all">All</option><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <div style="overflow-x:auto;"><table><thead><tr><th>#</th><th>Client</th><th>Phone</th><th>Service</th><th>Date</th><th>Time</th><th>Status</th><th>Payment</th><th>Queue</th><th>Actions</th></tr></thead><tbody id="aAllBk"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- PAYMENTS -->
+    <div class="admin-section" id="as-payments">
+      <div class="admin-cards">
+        <div class="acard"><span class="acard-icon">✅</span><div class="acard-n gold-text" id="aPaidCnt">0</div><div class="acard-l">Paid</div></div>
+        <div class="acard"><span class="acard-icon">⏳</span><div class="acard-n gold-text" id="aPendCnt">0</div><div class="acard-l">Pending</div></div>
+        <div class="acard"><span class="acard-icon">💵</span><div class="acard-n gold-text" id="aTotalRev">₹0</div><div class="acard-l">Total Revenue</div></div>
+        <div class="acard"><span class="acard-icon">📅</span><div class="acard-n gold-text" id="aTodayRev">₹0</div><div class="acard-l">Today Revenue</div></div>
+      </div>
+      <div class="atbl-wrap" style="margin-top:20px;">
+        <div class="atbl-head"><h3>Payment Records</h3></div>
+        <div style="overflow-x:auto;"><table><thead><tr><th>#</th><th>Client</th><th>Service</th><th>Amount</th><th>Date</th><th>Method</th><th>Status</th><th>Action</th></tr></thead><tbody id="aPayTbl"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="admin-section" id="as-services">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;flex-wrap:wrap;gap:12px;">
+        <div style="font-family:var(--font-display);font-size:22px;font-weight:700;">Manage Services</div>
+        <button class="btn btn-primary btn-sm" onclick="openAddSvc()">+ Add Service</button>
+      </div>
+      <div class="svc-mgmt-grid" id="aSvcGrid"></div>
+    </div>
+
+    <!-- WEBSITE CONTROL -->
+    <div class="admin-section" id="as-website">
+      <div class="ctrl-grid">
+        <div class="ctrl-card">
+          <h3>🏠 Homepage Text</h3>
+          <div class="fg"><label>Hero Badge</label><input id="ctrl-badge" type="text"></div>
+          <div class="fg"><label>Hero Subtitle</label><textarea id="ctrl-sub" rows="3"></textarea></div>
+          <button class="btn btn-primary btn-sm" onclick="saveHero()">Save Changes</button>
+        </div>
+        <div class="ctrl-card">
+          <h3>🖼️ Hero Image</h3>
+          <div class="fg"><label>Image URL</label><input id="ctrl-heroimg" type="text" placeholder="https://..."></div>
+          <button class="btn btn-primary btn-sm" onclick="saveHeroImg()">Update Image</button>
+        </div>
+        <div class="ctrl-card">
+          <h3>📞 Contact Details</h3>
+          <div class="fg"><label>Address</label><input id="ctrl-addr" type="text"></div>
+          <div class="fg"><label>Phone</label><input id="ctrl-phone" type="text"></div>
+          <div class="fg"><label>Email</label><input id="ctrl-email" type="text"></div>
+          <div class="fg"><label>Hours</label><input id="ctrl-hours" type="text"></div>
+          <button class="btn btn-primary btn-sm" onclick="saveContact()">Save Contact</button>
+        </div>
+        <div class="ctrl-card">
+          <h3>🎯 Offers Ticker</h3>
+          <div class="fg"><label>Offers (comma separated)</label><textarea id="ctrl-offers" rows="4" placeholder="20% Off First Visit, Free Consultation..."></textarea></div>
+          <button class="btn btn-primary btn-sm" onclick="saveOffers()">Update Offers</button>
+        </div>
+        <div class="ctrl-card" style="grid-column:span 2;">
+          <h3>🖼️ Gallery Images</h3>
+          <div class="ctrl-grid" style="margin-top:0;">
+            <div class="fg"><label>Image 1 URL</label><input type="text" class="gal-url-inp" placeholder="https://..."></div>
+            <div class="fg"><label>Image 2 URL</label><input type="text" class="gal-url-inp" placeholder="https://..."></div>
+            <div class="fg"><label>Image 3 URL</label><input type="text" class="gal-url-inp" placeholder="https://..."></div>
+            <div class="fg"><label>Image 4 URL</label><input type="text" class="gal-url-inp" placeholder="https://..."></div>
+            <div class="fg"><label>Image 5 URL</label><input type="text" class="gal-url-inp" placeholder="https://..."></div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="saveGallery()">Update Gallery</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <div class="admin-section" id="as-users">
+      <div class="atbl-wrap">
+        <div class="atbl-head"><h3>Registered Users</h3></div>
+        <div style="overflow-x:auto;"><table><thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Bookings</th><th>Joined</th><th>Actions</th></tr></thead><tbody id="aUsersTbl"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- REPORTS -->
+    <div class="admin-section" id="as-reports">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;">
+        <div class="atbl-wrap" style="padding:26px;"><h3 style="font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:24px;">Popular Services</h3><div class="chart-bars" id="rPopular"></div></div>
+        <div class="atbl-wrap" style="padding:26px;"><h3 style="font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:24px;">Weekly Revenue</h3><div class="chart-bars" id="rRevenue"></div></div>
+        <div class="atbl-wrap" style="grid-column:span 2;padding:26px;">
+          <h3 style="font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:20px;">Daily Sales Summary</h3>
+          <table><thead><tr><th>Date</th><th>Bookings</th><th>Completed</th><th>Revenue</th><th>Pending</th></tr></thead><tbody id="rDailySales"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="admin-section" id="as-notifications">
+      <div style="max-width:700px;">
+        <div class="notif-panel">
+          <h3>🔔 Push Notification Center</h3>
+          <p style="font-size:14px;color:var(--gray1);margin-bottom:18px;">Send real-time browser notifications to clients about their appointments.</p>
+          <div class="fg notif-select"><label>Select Booking / Client</label><select id="notifBookingSel"><option value="">— Select a booking —</option></select></div>
+          <div class="fg"><label>Notification Message</label><textarea id="notifMsg" rows="3" placeholder="Your NOIR appointment is in 30 minutes. Queue #3."></textarea></div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="sendPushNotif()">Send Notification</button>
+            <button class="btn btn-secondary btn-sm" onclick="sendQueueNotif()">Send Queue Update</button>
+            <button class="btn btn-ghost btn-sm" onclick="reqNotifPerm()">Enable Notifications</button>
+          </div>
+        </div>
+        <div class="atbl-wrap">
+          <div class="atbl-head"><h3>Notification Log</h3></div>
+          <table><thead><tr><th>Time</th><th>Client</th><th>Message</th><th>Status</th></tr></thead><tbody id="notifLog"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   CONSTANTS & STATE
+══════════════════════════════════════ */
+const ADMIN_EMAIL='dev@80024', ADMIN_PASS='123490';
+let curUser=null, payChoice='now', udPayChoice='now', editSvcId=null;
+let testiCurrent=0;
+const testiTotal=4;
+
+/* ══════════════════════════════════════
+   DATA
+══════════════════════════════════════ */
+const DEFAULT_SERVICES=[
+  {id:1,name:'Signature Haircut',cat:'Hair',price:800,dur:'45 min',desc:'Precision cut tailored to your face shape by our master stylists.',img:'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&q=85'},
+  {id:2,name:'Beard Styling',cat:'Grooming',price:500,dur:'30 min',desc:'Expert beard shaping, trimming and grooming for a refined look.',img:'https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=700&q=85'},
+  {id:3,name:'Luxury Facial',cat:'Skin',price:2500,dur:'60 min',desc:'Rejuvenating facial treatment using premium La Mer skincare products.',img:'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=700&q=85'},
+  {id:4,name:'Spa & Massage',cat:'Wellness',price:3500,dur:'90 min',desc:'Full body relaxation massage with aromatic essential oils.',img:'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=700&q=85'},
+  {id:5,name:'Hair Coloring',cat:'Hair',price:4500,dur:'120 min',desc:'Professional hair color services with Kerastase and Olaplex.',img:'https://images.unsplash.com/photo-1562322140-8baeececf3df?w=700&q=85'},
+  {id:6,name:'Deep Massage',cat:'Wellness',price:2800,dur:'60 min',desc:'Therapeutic deep tissue massage targeting tension and stress.',img:'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=700&q=85'},
+  {id:7,name:'Bridal Package',cat:'Bridal',price:25000,dur:'4–6 hrs',desc:'Complete bridal makeover — hair, makeup, skincare and more.',img:'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=700&q=85'},
+];
+const DEFAULT_BOOKINGS=[
+  {id:1,name:'Priya Sharma',phone:'9876543210',email:'priya@email.com',svc:'Luxury Facial',svcId:3,date:'2024-12-15',time:'10:00 AM',status:'completed',pay:'paid',amount:2500,method:'online',uid:null},
+  {id:2,name:'Rahul Mehta',phone:'8765432109',email:'rahul@email.com',svc:'Signature Haircut',svcId:1,date:'2024-12-15',time:'11:30 AM',status:'completed',pay:'paid',amount:800,method:'cash',uid:null},
+  {id:3,name:'Ananya Patel',phone:'7654321098',email:'ananya@email.com',svc:'Bridal Package',svcId:7,date:'2025-01-10',time:'09:00 AM',status:'confirmed',pay:'pending',amount:25000,method:'later',uid:null},
+  {id:4,name:'Vikram Singh',phone:'6543210987',email:'vikram@email.com',svc:'Spa & Massage',svcId:4,date:'2025-01-12',time:'02:00 PM',status:'pending',pay:'pending',amount:3500,method:'later',uid:null},
+  {id:5,name:'Meera Nair',phone:'5432109876',email:'meera@email.com',svc:'Hair Coloring',svcId:5,date:'2025-01-14',time:'11:00 AM',status:'confirmed',pay:'paid',amount:4500,method:'online',uid:null},
+];
+const DEFAULT_SETTINGS={
+  badge:'Established 2015 · Award-Winning Luxury Salon',
+  sub:'Experience the pinnacle of luxury grooming and wellness, where artistry meets indulgence in every precise, personalised treatment.',
+  heroImg:'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1920&q=85',
+  addr:'42 Gold Avenue, Banjara Hills, Hyderabad — 500034',
+  phone:'+91 98765 43210 | +91 87654 32109',
+  email:'hello@noirluxe.com',
+  hours:'Mon–Sat: 9:00 AM–9:00 PM | Sun: 10:00 AM–7:00 PM',
+  offers:'20% Off First Visit,Bridal Packages Available,Free Consultation,Luxury Spa Experience,Premium Hair Treatments,Book Online & Save 15%,New Membership Plans Available',
+  gallery:[
+    'https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?w=900&q=85',
+    'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=700&q=85',
+    'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=700&q=85',
+    'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=700&q=85',
+    'https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=700&q=85',
+  ]
+};
+const FAQS=[
+  {q:'How do I book an appointment?',a:'You can book online through our website booking form, call us directly, or walk in to any of our locations. Online booking receives a 10% discount.'},
+  {q:'What products do you use?',a:'We exclusively use premium international brands including Kerastase, Olaplex, La Mer, Wella Professionals and L\'Oreal Professionnel.'},
+  {q:'Is parking available?',a:'Yes, we offer complimentary valet parking for all clients. We also have a dedicated parking bay adjacent to the salon entrance.'},
+  {q:'Do you offer home services?',a:'Royal Platinum members receive access to exclusive at-home service packages. Please contact us for details.'},
+  {q:'What is your cancellation policy?',a:'We request at least 24 hours notice for cancellations. Late cancellations (under 2 hours) may incur a 25% service charge.'},
+  {q:'Do you have gift cards?',a:'Yes! Our luxury gift cards are available in denominations of ₹2,000 to ₹50,000 and make perfect gifts for loved ones.'},
+];
+
+/* ══════════════════════════════════════
+   STORAGE
+══════════════════════════════════════ */
+const gLS=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch{return d;}};
+const sLS=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const getServices=()=>gLS('noir_svc',DEFAULT_SERVICES);
+const setServices=v=>sLS('noir_svc',v);
+const getBookings=()=>gLS('noir_bk',DEFAULT_BOOKINGS);
+const setBookings=v=>sLS('noir_bk',v);
+const getUsers=()=>gLS('noir_users',[]);
+const setUsers=v=>sLS('noir_users',v);
+const getSettings=()=>gLS('noir_ws',DEFAULT_SETTINGS);
+const setSettings=v=>sLS('noir_ws',v);
+const getNotifLog=()=>gLS('noir_notiflog',[]);
+const setNotifLog=v=>sLS('noir_notiflog',v);
+const genId=()=>Date.now()+Math.floor(Math.random()*9999);
+const today=()=>new Date().toISOString().split('T')[0];
+const fmt=(d)=>{if(!d)return'—';const dt=new Date(d+'T00:00:00');return dt.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});};
+const inr=(n)=>'₹'+(n||0).toLocaleString('en-IN');
+
+/* ══════════════════════════════════════
+   TOAST
+══════════════════════════════════════ */
+function toast(msg,type='info',dur=3500){
+  const w=document.getElementById('toast-wrap');
+  const el=document.createElement('div');
+  el.className=`toast-item toast-${type}`;
+  el.innerHTML=`<span>${type==='success'?'✓':type==='error'?'✕':'◆'}</span>${msg}`;
+  w.appendChild(el);
+  setTimeout(()=>{el.style.animation='none';el.style.opacity='0';el.style.transform='translateX(100px)';el.style.transition='all 0.4s';setTimeout(()=>el.remove(),400);},dur);
+}
+
+/* ══════════════════════════════════════
+   MODAL
+══════════════════════════════════════ */
+function openModal(html){document.getElementById('modalContent').innerHTML=html;document.getElementById('genericModal').classList.add('open');}
+function closeModal(){document.getElementById('genericModal').classList.remove('open');}
+document.getElementById('genericModal').addEventListener('click',e=>{if(e.target===document.getElementById('genericModal'))closeModal();});
+document.getElementById('svcModal').addEventListener('click',e=>{if(e.target===document.getElementById('svcModal'))closeSvcModal();});
+
+/* ══════════════════════════════════════
+   CURSOR
+══════════════════════════════════════ */
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  setTimeout(()=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';},80);
+});
+
+/* ══════════════════════════════════════
+   PAGES
+══════════════════════════════════════ */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active');p.style.display='';});
+  const p=document.getElementById(id);
+  if(p){p.classList.add('active');}
+  if(id==='admin-page'){p.style.display='flex';}
+  window.scrollTo(0,0);
+}
+
+function showSite(){applySettings();renderSvcGrid();showPage('site-page');}
+function showLogin(){showPage('login-page');}
+function navAccClick(){if(curUser){curUser.type==='admin'?openAdmin():openUD();}else{showLogin();}}
+
+/* ══════════════════════════════════════
+   SCROLL
+══════════════════════════════════════ */
+function scrollS(id){
+  const el=document.getElementById(id)||document.querySelector('#'+id);
+  if(el)el.scrollIntoView({behavior:'smooth'});
+}
+window.addEventListener('scroll',()=>{
+  const nb=document.getElementById('navbar');
+  if(nb)nb.classList.toggle('solid',window.scrollY>60);
+  revealElements();
+  animateCounters();
+});
+
+/* ══════════════════════════════════════
+   REVEAL ON SCROLL
+══════════════════════════════════════ */
+function revealElements(){
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach(el=>{
+    const r=el.getBoundingClientRect();
+    if(r.top<window.innerHeight-80)el.classList.add('visible');
+  });
+}
+
+/* ══════════════════════════════════════
+   COUNTER ANIMATION
+══════════════════════════════════════ */
+const countedEls=new Set();
+function animateCounters(){
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    if(countedEls.has(el))return;
+    const r=el.getBoundingClientRect();
+    if(r.top<window.innerHeight-50){
+      countedEls.add(el);
+      const target=parseInt(el.dataset.count);
+      let n=0;
+      const step=target/50;
+      const iv=setInterval(()=>{
+        n=Math.min(n+step,target);
+        el.textContent=Math.floor(n);
+        if(n>=target){el.textContent=target;clearInterval(iv);}
+      },30);
+    }
+  });
+}
+
+/* ══════════════════════════════════════
+   MOBILE NAV
+══════════════════════════════════════ */
+function toggleMobNav(){document.getElementById('mobNav').classList.toggle('open');}
+
+/* ══════════════════════════════════════
+   LOGIN
+══════════════════════════════════════ */
+function switchLoginTab(t){
+  document.querySelectorAll('.ltab').forEach(el=>el.classList.remove('active'));
+  document.getElementById('lform-in').style.display='none';
+  document.getElementById('lform-up').style.display='none';
+  if(t==='in'){
+    document.querySelector('.ltab:first-child').classList.add('active');
+    document.getElementById('lform-in').style.display='block';
+  }else{
+    document.querySelector('.ltab:last-child').classList.add('active');
+    document.getElementById('lform-up').style.display='block';
+  }
+}
+function showErr(id,msg){const e=document.getElementById(id);e.textContent=msg;e.style.display='block';}
+function showOk(id,msg){const e=document.getElementById(id);e.textContent=msg;e.style.display='block';}
+function hideAlerts(){['lin-err','lin-ok','lup-err','lup-ok'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none';});}
+
+function doLogin(){
+  const email=document.getElementById('lin-email').value.trim();
+  const pass=document.getElementById('lin-pass').value.trim();
+  hideAlerts();
+  if(!email||!pass){showErr('lin-err','Please enter your email and password.');return;}
+  if(email===ADMIN_EMAIL&&pass===ADMIN_PASS){
+    curUser={type:'admin',email:ADMIN_EMAIL};
+    sLS('noir_session',curUser);
+    toast('Welcome back, Admin! 👑','info');
+    openAdmin();return;
+  }
+  const users=getUsers();
+  const u=users.find(x=>x.email===email&&x.pass===pass);
+  if(u){
+    curUser={...u,type:'user'};
+    sLS('noir_session',curUser);
+    reqNotifPermSilent();
+    toast('Welcome back, '+u.name+'! ✨','success');
+    openUD();return;
+  }
+  showErr('lin-err','Invalid credentials. Please try again.');
+}
+
+function doRegister(){
+  const name=document.getElementById('lup-name').value.trim();
+  const email=document.getElementById('lup-email').value.trim();
+  const phone=document.getElementById('lup-phone').value.trim();
+  const pass=document.getElementById('lup-pass').value.trim();
+  hideAlerts();
+  if(!name||!email||!phone||!pass){showErr('lup-err','All fields are required.');return;}
+  if(!/\S+@\S+\.\S+/.test(email)){showErr('lup-err','Please enter a valid email.');return;}
+  if(pass.length<6){showErr('lup-err','Password must be at least 6 characters.');return;}
+  const users=getUsers();
+  if(users.find(u=>u.email===email)){showErr('lup-err','An account with this email already exists.');return;}
+  const newUser={id:genId(),name,email,phone,pass,joined:today()};
+  users.push(newUser);setUsers(users);
+  showOk('lup-ok','Account created! Please sign in now.');
+  setTimeout(()=>switchLoginTab('in'),1600);
+}
+
+function doLogout(){
+  curUser=null;localStorage.removeItem('noir_session');
+  showLogin();toast('Logged out. See you soon! 👋','info');
+}
+
+/* ══════════════════════════════════════
+   SETTINGS APPLY
+══════════════════════════════════════ */
+function applySettings(){
+  const s=getSettings();
+  const hb=document.getElementById('heroBg');
+  if(hb&&s.heroImg)hb.style.backgroundImage=`url('${s.heroImg}')`;
+  const bt=document.getElementById('heroBadgeTxt');if(bt)bt.textContent=s.badge||'';
+  const st=document.getElementById('heroSubTxt');if(st)st.textContent=s.sub||'';
+  setEl('cAddr',s.addr);setEl('cPhone',s.phone);setEl('cEmail',s.email);setEl('cHours',s.hours);
+  // Gallery
+  const gals=document.querySelectorAll('#galGrid .gal-item img');
+  (s.gallery||[]).forEach((u,i)=>{if(gals[i])gals[i].src=u;});
+  // Ticker
+  if(s.offers){
+    const items=s.offers.split(',').map(x=>x.trim()).filter(Boolean);
+    const doubled=[...items,...items];
+    const ti=document.getElementById('tickerInner');
+    if(ti)ti.innerHTML=doubled.map(t=>`<span class="ticker-item">${t}</span>`).join('');
+  }
+}
+function setEl(id,val){const e=document.getElementById(id);if(e)e.textContent=val||'';}
+
+/* ══════════════════════════════════════
+   SERVICES GRID (SITE)
+══════════════════════════════════════ */
+function renderSvcGrid(){
+  const svcs=getServices();
+  const g=document.getElementById('svcGrid');
+  if(!g)return;
+  g.innerHTML=svcs.map(s=>`
+    <div class="svc-card reveal-scale" onclick="scrollS('booking')">
+      <img class="svc-card-img" src="${s.img}" alt="${s.name}" onerror="this.src='https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&q=85'">
+      <div class="svc-card-body">
+        <div class="svc-cat">${s.cat}</div>
+        <div class="svc-name">${s.name}</div>
+        <div class="svc-desc">${s.desc}</div>
+        <div class="svc-foot">
+          <div class="svc-price gold-text">${inr(s.price)}</div>
+          <div class="svc-dur">⏱ ${s.dur}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  populateSvcDropdowns();
+}
+
+function populateSvcDropdowns(){
+  const svcs=getServices();
+  const opts='<option value="">— Choose Service —</option>'+svcs.map(s=>`<option value="${s.id}">${s.name} — ${inr(s.price)}</option>`).join('');
+  ['bk-service','udbk-svc'].forEach(id=>{const e=document.getElementById(id);if(e)e.innerHTML=opts;});
+}
+
+/* ══════════════════════════════════════
+   FAQ
+══════════════════════════════════════ */
+function renderFAQ(){
+  const g=document.getElementById('faqGrid');
+  if(!g)return;
+  g.innerHTML=FAQS.map((f,i)=>`
+    <div class="faq-item" id="faq${i}">
+      <button class="faq-q" onclick="toggleFAQ(${i})">${f.q}<div class="faq-icon">+</div></button>
+      <div class="faq-a"><div class="faq-a-inner">${f.a}</div></div>
+    </div>
+  `).join('');
+}
+function toggleFAQ(i){
+  const item=document.getElementById('faq'+i);
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(el=>el.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+
+/* ══════════════════════════════════════
+   TESTIMONIALS SLIDER
+══════════════════════════════════════ */
+function renderTestiDots(){
+  const d=document.getElementById('testiDots');
+  if(!d)return;
+  d.innerHTML=Array.from({length:testiTotal},(_,i)=>`<div class="tdot${i===0?' active':''}" onclick="testiGo(${i})"></div>`).join('');
+}
+function testiGo(n){
+  testiCurrent=n;
+  document.getElementById('testiTrack').style.transform=`translateX(-${n*100}%)`;
+  document.querySelectorAll('.tdot').forEach((d,i)=>d.classList.toggle('active',i===n));
+}
+function testiNext(){testiGo((testiCurrent+1)%testiTotal);}
+function testiPrev(){testiGo((testiCurrent-1+testiTotal)%testiTotal);}
+setInterval(testiNext,5000);
+
+/* ══════════════════════════════════════
+   BOOKING (SITE)
+══════════════════════════════════════ */
+function setPay(v){
+  payChoice=v;
+  document.getElementById('payNowBtn').classList.toggle('active',v==='now');
+  document.getElementById('payLaterBtn').classList.toggle('active',v==='later');
+}
+function submitBooking(){
+  const name=document.getElementById('bk-name').value.trim();
+  const phone=document.getElementById('bk-phone').value.trim();
+  const email=document.getElementById('bk-email').value.trim();
+  const svcId=parseInt(document.getElementById('bk-service').value);
+  const date=document.getElementById('bk-date').value;
+  const time=document.getElementById('bk-time').value;
+  const notes=document.getElementById('bk-notes').value.trim();
+  if(!name||!phone||!svcId||!date||!time){toast('Please fill all required fields.','error');return;}
+  const svcs=getServices();
+  const svc=svcs.find(s=>s.id===svcId);
+  if(!svc){toast('Invalid service selection.','error');return;}
+  const bks=getBookings();
+  const qNum=bks.filter(b=>b.date===date).length+1;
+  const nb={id:genId(),name,phone,email,svc:svc.name,svcId,date,time,status:'confirmed',pay:payChoice==='now'?'paid':'pending',amount:svc.price,method:payChoice,uid:curUser?.id||null,notes,queue:qNum};
+  bks.push(nb);setBookings(bks);
+  reqNotifPermSilent();
+  scheduleNotif(nb);
+  openModal(`
+    <div style="text-align:center;padding:10px 0;">
+      <div style="font-size:64px;margin-bottom:20px;">🎉</div>
+      <h2 class="modal-title gold-text">Appointment Confirmed!</h2>
+      <p style="color:var(--gray1);margin-bottom:20px;">Your luxury experience has been reserved.</p>
+      <div style="background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.15);padding:24px;margin:20px 0;text-align:left;">
+        <p style="margin-bottom:10px;"><strong>Service:</strong> ${svc.name}</p>
+        <p style="margin-bottom:10px;"><strong>Date:</strong> ${fmt(date)}</p>
+        <p style="margin-bottom:10px;"><strong>Time:</strong> ${time}</p>
+        <p style="margin-bottom:10px;"><strong>Queue No:</strong> <span class="gold-text" style="font-size:22px;font-weight:900;">#${qNum}</span></p>
+        <p style="margin-bottom:10px;"><strong>Amount:</strong> ${inr(svc.price)}</p>
+        <p><strong>Payment:</strong> ${payChoice==='now'?'Paid Online ✅':'Pay at Salon 🏪'}</p>
+      </div>
+      <p style="font-size:12px;color:var(--gray1);margin-bottom:20px;">You will receive a browser notification when your appointment time approaches.</p>
+      <button class="btn btn-primary btn-sm" onclick="closeModal()">Close</button>
+    </div>
+  `);
+  ['bk-name','bk-phone','bk-email','bk-notes'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  document.getElementById('bk-service').value='';
+  document.getElementById('bk-date').value='';
+  document.getElementById('bk-time').value='';
+}
+
+/* ══════════════════════════════════════
+   CONTACT
+══════════════════════════════════════ */
+function sendMsg(){
+  const n=document.getElementById('ct-name').value.trim();
+  const e=document.getElementById('ct-email').value.trim();
+  const m=document.getElementById('ct-msg').value.trim();
+  if(!n||!e||!m){toast('Please fill all fields.','error');return;}
+  toast('Message sent! We\'ll respond within 24 hours. 💌','success');
+  ['ct-name','ct-email','ct-phone','ct-msg'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+}
+
+/* ══════════════════════════════════════
+   USER DASHBOARD
+══════════════════════════════════════ */
+function openUD(){
+  showPage('ud-page');
+  const n=document.getElementById('udName');
+  if(n)n.textContent=curUser?.name||'Guest';
+  udPopSvcDrop();
+  prefillUDForm();
+  udRenderOverview();
+  const td=today();
+  ['udbk-date'].forEach(id=>{const e=document.getElementById(id);if(e){e.min=td;e.value=td;}});
+}
+function udTab(t){
+  document.querySelectorAll('.udtab').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.udtab-content').forEach(el=>el.classList.remove('active'));
+  document.querySelector(`.udtab[onclick="udTab('${t}')"]`)?.classList.add('active');
+  document.getElementById('udt-'+t)?.classList.add('active');
+  if(t==='bookings')udRenderAllBk();
+  if(t==='payments')udRenderPay();
+  if(t==='queue')udRenderQueue();
+  if(t==='newbook'){udPopSvcDrop();prefillUDForm();}
+}
+function udRenderOverview(){
+  const bks=getBookings();
+  const myBks=curUser?bks.filter(b=>b.uid===curUser.id):[];
+  const done=myBks.filter(b=>b.status==='completed').length;
+  const pend=myBks.filter(b=>b.status==='pending').length;
+  const paid=myBks.filter(b=>b.pay==='paid').length;
+  document.getElementById('udStats').innerHTML=`
+    <div class="ud-stat-card"><div class="ud-stat-n gold-text">${myBks.length}</div><div class="ud-stat-l">Total Bookings</div></div>
+    <div class="ud-stat-card"><div class="ud-stat-n gold-text">${done}</div><div class="ud-stat-l">Completed</div></div>
+    <div class="ud-stat-card"><div class="ud-stat-n gold-text">${pend}</div><div class="ud-stat-l">Pending</div></div>
+    <div class="ud-stat-card"><div class="ud-stat-n gold-text">${paid}</div><div class="ud-stat-l">Paid</div></div>
+  `;
+  const recent=[...myBks].reverse().slice(0,5);
+  document.getElementById('udRecentTbl').innerHTML=recent.length?recent.map(b=>`
+    <tr><td>${b.svc}</td><td>${fmt(b.date)}</td><td>${b.time}</td>
+    <td><span class="badge ${b.status==='completed'?'b-success':b.status==='confirmed'?'b-info':'b-warn'}">${b.status}</span></td>
+    <td><span class="badge ${b.pay==='paid'?'b-success':'b-danger'}">${b.pay}</span></td></tr>
+  `).join(''):'<tr><td colspan="5" style="text-align:center;color:var(--gray1);padding:24px;">No bookings yet. <button class="btn btn-primary btn-xs" style="margin-left:10px;" onclick="udTab(\'newbook\')">Book Now</button></td></tr>';
+}
+function udRenderAllBk(){
+  const bks=getBookings();
+  const myBks=curUser?bks.filter(b=>b.uid===curUser.id):[];
+  document.getElementById('udAllTbl').innerHTML=myBks.length?[...myBks].reverse().map((b,i)=>`
+    <tr><td>${i+1}</td><td>${b.svc}</td><td>${fmt(b.date)}</td><td>${b.time}</td><td>${inr(b.amount)}</td>
+    <td><span class="badge ${b.status==='completed'?'b-success':b.status==='confirmed'?'b-info':'b-warn'}">${b.status}</span></td>
+    <td><span class="badge ${b.pay==='paid'?'b-success':'b-danger'}">${b.pay}</span></td></tr>
+  `).join(''):'<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--gray1);">No bookings found.</td></tr>';
+}
+function udRenderPay(){
+  const bks=getBookings();
+  const myBks=curUser?bks.filter(b=>b.uid===curUser.id):[];
+  const paidAmt=myBks.filter(b=>b.pay==='paid').reduce((s,b)=>s+(b.amount||0),0);
+  const dueAmt=myBks.filter(b=>b.pay==='pending').reduce((s,b)=>s+(b.amount||0),0);
+  document.getElementById('udPaySummary').innerHTML=`
+    <div style="padding:24px;border:1px solid rgba(46,204,113,0.25);background:rgba(46,204,113,0.04);">
+      <div style="font-size:32px;font-weight:900;color:var(--success);">${inr(paidAmt)}</div>
+      <div style="font-size:10px;color:var(--gray1);letter-spacing:2px;text-transform:uppercase;margin-top:6px;">Total Paid</div>
+    </div>
+    <div style="padding:24px;border:1px solid rgba(243,156,18,0.25);background:rgba(243,156,18,0.04);">
+      <div style="font-size:32px;font-weight:900;color:var(--warn);">${inr(dueAmt)}</div>
+      <div style="font-size:10px;color:var(--gray1);letter-spacing:2px;text-transform:uppercase;margin-top:6px;">Amount Due</div>
+    </div>
+  `;
+  document.getElementById('udPayTbl').innerHTML=myBks.length?[...myBks].reverse().map(b=>`
+    <tr><td>${b.svc}</td><td>${fmt(b.date)}</td><td>${inr(b.amount)}</td>
+    <td>${b.method==='online'?'💳 Online':'🏪 Salon'}</td>
+    <td><span class="badge ${b.pay==='paid'?'b-success':'b-danger'}">${b.pay}</span></td></tr>
+  `).join(''):'<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--gray1);">No records found.</td></tr>';
+}
+function udRenderQueue(){
+  const bks=getBookings();
+  const td=today();
+  const todayBks=bks.filter(b=>b.date===td&&b.status!=='completed');
+  const myBk=curUser?todayBks.find(b=>b.uid===curUser.id):null;
+  const wrap=document.getElementById('udQueueWrap');
+  if(!myBk){wrap.innerHTML=`<div class="queue-display"><div style="font-size:60px;margin-bottom:20px;">🪑</div><div style="color:var(--gray1);margin-bottom:20px;">No active booking for today.</div><button class="btn btn-primary btn-sm" onclick="udTab('newbook')">Book for Today</button></div>`;return;}
+  const idx=todayBks.findIndex(b=>b.id===myBk.id);
+  wrap.innerHTML=`
+    <div class="queue-display">
+      <div class="queue-lbl">Your Queue Number</div>
+      <div class="queue-num gold-text">#${idx+1}</div>
+      <div class="queue-lbl" style="margin-top:14px;">${myBk.svc} · ${myBk.time}</div>
+      <div style="margin-top:24px;padding:16px;border:1px solid rgba(201,168,76,0.15);background:rgba(201,168,76,0.04);">
+        <p style="font-size:14px;color:var(--gray1);">${idx>0?`<strong style="color:var(--gold-solid);">${idx}</strong> client(s) ahead of you.`:'You\'re <strong style="color:var(--success);">next!</strong>'}</p>
+      </div>
+      <button class="btn btn-ghost btn-sm" style="margin-top:20px;" onclick="reqNotifPermSilent();toast('Notifications enabled! You will be alerted when your turn approaches.','success')">🔔 Enable Appointment Alerts</button>
+    </div>
+  `;
+}
+function udPopSvcDrop(){
+  const svcs=getServices();
+  const sel=document.getElementById('udbk-svc');
+  if(!sel)return;
+  sel.innerHTML='<option value="">Choose service</option>'+svcs.map(s=>`<option value="${s.id}">${s.name} — ${inr(s.price)}</option>`).join('');
+}
+function prefillUDForm(){
+  if(!curUser)return;
+  const n=document.getElementById('udbk-name');if(n)n.value=curUser.name||'';
+  const p=document.getElementById('udbk-phone');if(p)p.value=curUser.phone||'';
+}
+function setUdPay(v){
+  udPayChoice=v;
+  document.getElementById('udPayNowBtn').classList.toggle('active',v==='now');
+  document.getElementById('udPayLaterBtn').classList.toggle('active',v==='later');
+}
+function udSubmitBook(){
+  if(!curUser){toast('Please login first.','error');return;}
+  const name=document.getElementById('udbk-name').value.trim();
+  const phone=document.getElementById('udbk-phone').value.trim();
+  const svcId=parseInt(document.getElementById('udbk-svc').value);
+  const date=document.getElementById('udbk-date').value;
+  const time=document.getElementById('udbk-time').value;
+  if(!name||!phone||!svcId||!date||!time){toast('Please fill all required fields.','error');return;}
+  const svcs=getServices();
+  const svc=svcs.find(s=>s.id===svcId);
+  if(!svc){toast('Invalid service.','error');return;}
+  const bks=getBookings();
+  const qNum=bks.filter(b=>b.date===date).length+1;
+  const nb={id:genId(),name,phone,email:curUser.email||'',svc:svc.name,svcId,date,time,status:'confirmed',pay:udPayChoice==='now'?'paid':'pending',amount:svc.price,method:udPayChoice,uid:curUser.id,notes:'',queue:qNum};
+  bks.push(nb);setBookings(bks);
+  scheduleNotif(nb);
+  toast(`Booking confirmed! Queue #${qNum} 🎉`,'success');
+  udTab('bookings');udRenderOverview();
+}
+
+/* ══════════════════════════════════════
+   NOTIFICATIONS
+══════════════════════════════════════ */
+function reqNotifPermSilent(){
+  if('Notification' in window&&Notification.permission==='default'){
+    Notification.requestPermission();
+  }
+}
+function reqNotifPerm(){
+  if(!('Notification' in window)){toast('Notifications not supported in this browser.','error');return;}
+  Notification.requestPermission().then(p=>{
+    if(p==='granted')toast('Notifications enabled! You will receive appointment alerts.','success');
+    else if(p==='denied')toast('Notification permission denied. Please enable in browser settings.','error');
+  });
+}
+function sendBrowserNotif(title,body,icon=''){
+  if('Notification' in window&&Notification.permission==='granted'){
+    new Notification(title,{body,icon:icon||'',badge:icon||'',tag:'noir-salon',requireInteraction:true});
+  }
+}
+function scheduleNotif(bk){
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  try{
+    const [y,m,d]=bk.date.split('-').map(Number);
+    const timeStr=bk.time;
+    let h=parseInt(timeStr),min=parseInt(timeStr.split(':')[1]);
+    const isPM=timeStr.includes('PM');
+    if(isPM&&h!==12)h+=12;
+    if(!isPM&&h===12)h=0;
+    const apptTime=new Date(y,m-1,d,h,min,0);
+    const now=new Date();
+    const reminderTime=apptTime.getTime()-30*60*1000;
+    const delay30=reminderTime-now.getTime();
+    if(delay30>0){
+      setTimeout(()=>{
+        sendBrowserNotif('NOIR LUXE — Appointment Reminder',`Your ${bk.svc} appointment is in 30 minutes. Queue #${bk.queue||'—'}.`);
+      },delay30);
+    }
+    const delayNow=apptTime.getTime()-now.getTime();
+    if(delayNow>0){
+      setTimeout(()=>{
+        sendBrowserNotif('NOIR LUXE — Your Turn!',`Your ${bk.svc} appointment time has arrived! Please head to the salon. Queue #${bk.queue||'—'}.`);
+      },delayNow);
+    }
+  }catch(e){}
+}
+function sendPushNotif(){
+  const selId=parseInt(document.getElementById('notifBookingSel').value);
+  const msg=document.getElementById('notifMsg').value.trim();
+  if(!selId||!msg){toast('Please select a booking and enter a message.','error');return;}
+  const bks=getBookings();
+  const bk=bks.find(b=>b.id===selId);
+  if(!bk){toast('Booking not found.','error');return;}
+  sendBrowserNotif('NOIR LUXE — From Admin',msg);
+  const log=getNotifLog();
+  log.unshift({time:new Date().toLocaleTimeString(),client:bk.name,msg,status:'Sent'});
+  setNotifLog(log.slice(0,50));
+  renderNotifLog();
+  toast('Notification sent to '+bk.name+'!','success');
+}
+function sendQueueNotif(){
+  const bks=getBookings();
+  const td=today();
+  const todayPending=bks.filter(b=>b.date===td&&b.status==='pending');
+  if(!todayPending.length){toast('No pending bookings for today.','info');return;}
+  const next=todayPending[0];
+  sendBrowserNotif('NOIR LUXE — Queue Update',`${next.name}, your turn is coming up! Queue #${next.queue||'—'} for ${next.svc} at ${next.time}.`);
+  const log=getNotifLog();
+  log.unshift({time:new Date().toLocaleTimeString(),client:next.name,msg:'Queue next notification sent.',status:'Sent'});
+  setNotifLog(log.slice(0,50));
+  renderNotifLog();
+  toast('Queue notification sent!','success');
+}
+function renderNotifLog(){
+  const log=getNotifLog();
+  document.getElementById('notifLog').innerHTML=log.length?log.map(n=>`
+    <tr><td>${n.time}</td><td>${n.client}</td><td>${n.msg}</td><td><span class="badge b-success">${n.status}</span></td></tr>
+  `).join(''):'<tr><td colspan="4" style="text-align:center;color:var(--gray1);padding:20px;">No notifications sent yet.</td></tr>';
+}
+function populateNotifBookingSel(){
+  const bks=getBookings();
+  const sel=document.getElementById('notifBookingSel');
+  if(!sel)return;
+  sel.innerHTML='<option value="">— Select a booking —</option>'+bks.map(b=>`<option value="${b.id}">${b.name} — ${b.svc} (${fmt(b.date)})</option>`).join('');
+}
+
+/* ══════════════════════════════════════
+   ADMIN
+══════════════════════════════════════ */
+function openAdmin(){
+  showPage('admin-page');
+  aSection('dashboard');
+  updateABadge();
+}
+function aSection(id){
+  document.querySelectorAll('.admin-section').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.anav-item').forEach(el=>el.classList.remove('active'));
+  document.getElementById('as-'+id)?.classList.add('active');
+  document.querySelector(`.anav-item[onclick="aSection('${id}')"]`)?.classList.add('active');
+  const titles={dashboard:'Dashboard',bookings:'Bookings',payments:'Payments',services:'Services',users:'Users',website:'Website Control',reports:'Reports',notifications:'Notifications'};
+  document.getElementById('aPageTitle').textContent=titles[id]||id;
+  if(id==='dashboard')aRenderDash();
+  if(id==='bookings')renderAdminBk();
+  if(id==='payments')aRenderPay();
+  if(id==='services')aRenderSvc();
+  if(id==='users')aRenderUsers();
+  if(id==='reports')aRenderReports();
+  if(id==='website')aLoadWebCtrl();
+  if(id==='notifications'){renderNotifLog();populateNotifBookingSel();}
+  updateABadge();
+}
+function updateABadge(){
+  const bks=getBookings();
+  const n=bks.filter(b=>b.status==='pending').length;
+  document.getElementById('aBadge').textContent=n;
+}
+function aRenderDash(){
+  const bks=getBookings();
+  const td=today();
+  const todayBks=bks.filter(b=>b.date===td);
+  const done=bks.filter(b=>b.status==='completed');
+  const pend=bks.filter(b=>b.status==='pending');
+  const paid=bks.filter(b=>b.pay==='paid');
+  const rev=paid.reduce((s,b)=>s+(b.amount||0),0);
+  document.getElementById('aCards').innerHTML=`
+    <div class="acard"><span class="acard-icon">👤</span><div class="acard-n gold-text">${todayBks.length}</div><div class="acard-l">Today</div></div>
+    <div class="acard"><span class="acard-icon">📅</span><div class="acard-n gold-text">${bks.length}</div><div class="acard-l">Total Bookings</div></div>
+    <div class="acard"><span class="acard-icon">⏳</span><div class="acard-n gold-text">${pend.length}</div><div class="acard-l">Pending</div></div>
+    <div class="acard"><span class="acard-icon">✅</span><div class="acard-n gold-text">${done.length}</div><div class="acard-l">Completed</div></div>
+    <div class="acard"><span class="acard-icon">💳</span><div class="acard-n gold-text">${paid.length}</div><div class="acard-l">Paid</div></div>
+    <div class="acard"><span class="acard-icon">💵</span><div class="acard-n gold-text">${inr(rev)}</div><div class="acard-l">Revenue</div></div>
+  `;
+  const recent=[...bks].reverse().slice(0,6);
+  document.getElementById('aRecentBk').innerHTML=recent.map(b=>`
+    <tr><td><strong>${b.name}</strong></td><td>${b.svc}</td><td>${fmt(b.date)}</td>
+    <td><span class="badge ${b.status==='completed'?'b-success':b.status==='confirmed'?'b-info':'b-warn'}">${b.status}</span></td></tr>
+  `).join('');
+  const todaySched=todayBks.slice(0,8);
+  document.getElementById('aTodaySched').innerHTML=todaySched.length?todaySched.map(b=>`<tr><td>${b.time}</td><td>${b.name}</td><td>${b.svc}</td></tr>`).join(''):`<tr><td colspan="3" style="text-align:center;color:var(--gray1);padding:24px;">No bookings today.</td></tr>`;
+}
+function renderAdminBk(){
+  const bks=getBookings();
+  const search=(document.getElementById('bkSearch')?.value||'').toLowerCase();
+  const filter=document.getElementById('bkFilter')?.value||'all';
+  const filtered=bks.filter(b=>{
+    const ms=!search||(b.name.toLowerCase().includes(search)||b.svc.toLowerCase().includes(search)||b.phone.includes(search));
+    const mf=filter==='all'||b.status===filter;
+    return ms&&mf;
+  });
+  document.getElementById('aAllBk').innerHTML=filtered.length?filtered.map((b,i)=>`
+    <tr>
+      <td>${i+1}</td><td><strong>${b.name}</strong></td><td>${b.phone}</td><td>${b.svc}</td>
+      <td>${fmt(b.date)}</td><td>${b.time}</td>
+      <td><span class="badge ${b.status==='completed'?'b-success':b.status==='confirmed'?'b-info':'b-warn'}">${b.status}</span></td>
+      <td><span class="badge ${b.pay==='paid'?'b-success':'b-danger'}">${b.pay}</span></td>
+      <td><span class="badge b-gold">#${b.queue||'—'}</span></td>
+      <td>
+        <div class="action-row">
+          <button class="btn btn-success-outline btn-xs" onclick="aBkStatus(${b.id},'completed')">✓ Done</button>
+          <button class="btn btn-ghost btn-xs" onclick="aBkStatus(${b.id},'pending')">⏳</button>
+          <button class="btn btn-danger-outline btn-xs" onclick="aBkDel(${b.id})">🗑</button>
+          ${b.pay==='pending'?`<button class="btn btn-success-outline btn-xs" onclick="markPaid(${b.id})">💰 Paid</button>`:''}
+        </div>
+      </td>
+    </tr>
+  `).join(''):`<tr><td colspan="10" style="text-align:center;color:var(--gray1);padding:30px;">No bookings found.</td></tr>`;
+  updateABadge();
+}
+function aBkStatus(id,status){
+  const bks=getBookings();const idx=bks.findIndex(b=>b.id===id);
+  if(idx!==-1){bks[idx].status=status;if(status==='completed')bks[idx].pay='paid';setBookings(bks);}
+  renderAdminBk();aRenderDash();toast('Status updated!','success');
+}
+function aBkDel(id){
+  if(!confirm('Delete this booking?'))return;
+  setBookings(getBookings().filter(b=>b.id!==id));
+  renderAdminBk();aRenderDash();toast('Booking deleted.','info');
+}
+function markPaid(id){
+  const bks=getBookings();const idx=bks.findIndex(b=>b.id===id);
+  if(idx!==-1){bks[idx].pay='paid';setBookings(bks);}
+  renderAdminBk();aRenderPay();toast('Marked as paid!','success');
+}
+function aRenderPay(){
+  const bks=getBookings();
+  const paid=bks.filter(b=>b.pay==='paid');
+  const pend=bks.filter(b=>b.pay==='pending');
+  const rev=paid.reduce((s,b)=>s+(b.amount||0),0);
+  const td=today();
+  const todayRev=bks.filter(b=>b.date===td&&b.pay==='paid').reduce((s,b)=>s+(b.amount||0),0);
+  document.getElementById('aPaidCnt').textContent=paid.length;
+  document.getElementById('aPendCnt').textContent=pend.length;
+  document.getElementById('aTotalRev').textContent=inr(rev);
+  document.getElementById('aTodayRev').textContent=inr(todayRev);
+  document.getElementById('aPayTbl').innerHTML=bks.map((b,i)=>`
+    <tr><td>${i+1}</td><td>${b.name}</td><td>${b.svc}</td><td>${inr(b.amount)}</td>
+    <td>${fmt(b.date)}</td><td>${b.method==='online'?'💳 Online':'🏪 Salon'}</td>
+    <td><span class="badge ${b.pay==='paid'?'b-success':'b-danger'}">${b.pay}</span></td>
+    <td>${b.pay==='pending'?`<button class="btn btn-success-outline btn-xs" onclick="markPayAdmin(${b.id})">Mark Paid</button>`:'<span style="color:var(--success);font-size:12px;">✓</span>'}</td>
+    </tr>
+  `).join('');
+}
+function markPayAdmin(id){markPaid(id);aRenderPay();}
+function aRenderSvc(){
+  const svcs=getServices();
+  document.getElementById('aSvcGrid').innerHTML=svcs.map(s=>`
+    <div class="smc">
+      <img src="${s.img}" alt="${s.name}" onerror="this.src='https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400&q=80'">
+      <div class="smc-body">
+        <div class="smc-name">${s.name}</div>
+        <div class="smc-price gold-text">${inr(s.price)}</div>
+        <div style="font-size:11px;color:var(--gray1);margin-bottom:14px;">${s.cat} · ${s.dur}</div>
+        <div class="action-row">
+          <button class="btn btn-primary btn-xs" onclick="openEditSvc(${s.id})">✏ Edit</button>
+          <button class="btn btn-danger-outline btn-xs" onclick="delSvc(${s.id})">🗑</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+function openAddSvc(){
+  editSvcId=null;
+  document.getElementById('svcModalTitle').textContent='Add New Service';
+  ['svcName','svcCat','svcPrice','svcDur','svcImg','svcDesc'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  document.getElementById('svcEditId').value='';
+  document.getElementById('svcModal').classList.add('open');
+}
+function openEditSvc(id){
+  const svc=getServices().find(s=>s.id===id);if(!svc)return;
+  editSvcId=id;
+  document.getElementById('svcModalTitle').textContent='Edit Service';
+  document.getElementById('svcName').value=svc.name;
+  document.getElementById('svcCat').value=svc.cat;
+  document.getElementById('svcPrice').value=svc.price;
+  document.getElementById('svcDur').value=svc.dur;
+  document.getElementById('svcImg').value=svc.img;
+  document.getElementById('svcDesc').value=svc.desc;
+  document.getElementById('svcEditId').value=id;
+  document.getElementById('svcModal').classList.add('open');
+}
+function closeSvcModal(){document.getElementById('svcModal').classList.remove('open');}
+function saveService(){
+  const name=document.getElementById('svcName').value.trim();
+  const cat=document.getElementById('svcCat').value.trim();
+  const price=parseInt(document.getElementById('svcPrice').value)||0;
+  const dur=document.getElementById('svcDur').value.trim();
+  const img=document.getElementById('svcImg').value.trim();
+  const desc=document.getElementById('svcDesc').value.trim();
+  if(!name||!price||!img){toast('Name, price and image URL are required.','error');return;}
+  const svcs=getServices();
+  if(editSvcId){
+    const idx=svcs.findIndex(s=>s.id===editSvcId);
+    if(idx!==-1)svcs[idx]={...svcs[idx],name,cat,price,dur,img,desc};
+    toast('Service updated!','success');
+  }else{
+    svcs.push({id:genId(),name,cat,price,dur,img,desc});
+    toast('Service added!','success');
+  }
+  setServices(svcs);closeSvcModal();aRenderSvc();renderSvcGrid();populateSvcDropdowns();
+}
+function delSvc(id){
+  if(!confirm('Delete this service?'))return;
+  setServices(getServices().filter(s=>s.id!==id));
+  aRenderSvc();renderSvcGrid();populateSvcDropdowns();toast('Service deleted.','info');
+}
+function aRenderUsers(){
+  const users=getUsers();
+  const bks=getBookings();
+  document.getElementById('aUsersTbl').innerHTML=users.length?users.map((u,i)=>`
+    <tr><td>${i+1}</td><td><strong>${u.name}</strong></td><td>${u.email}</td><td>${u.phone}</td>
+    <td>${bks.filter(b=>b.uid===u.id).length}</td><td>${fmt(u.joined)}</td>
+    <td><div class="action-row">
+      <button class="btn btn-ghost btn-xs" onclick="aViewUserHist(${u.id})">History</button>
+      <button class="btn btn-danger-outline btn-xs" onclick="aDelUser(${u.id})">🗑</button>
+    </div></td></tr>
+  `).join(''):`<tr><td colspan="7" style="text-align:center;color:var(--gray1);padding:30px;">No users registered yet.</td></tr>`;
+}
+function aViewUserHist(uid){
+  const user=getUsers().find(u=>u.id===uid);if(!user)return;
+  const bks=getBookings().filter(b=>b.uid===uid);
+  document.getElementById('userHistTitle').textContent='History — '+user.name;
+  document.getElementById('userHistBody').innerHTML=bks.length?bks.map(b=>`
+    <tr><td>${b.svc}</td><td>${fmt(b.date)}</td><td>${b.time}</td>
+    <td><span class="badge ${b.status==='completed'?'b-success':'b-warn'}">${b.status}</span></td>
+    <td><span class="badge ${b.pay==='paid'?'b-success':'b-danger'}">${b.pay}</span></td></tr>
+  `).join(''):`<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--gray1);">No bookings found.</td></tr>`;
+  document.getElementById('userHistModal').classList.add('open');
+}
+function aDelUser(id){
+  if(!confirm('Delete this user?'))return;
+  setUsers(getUsers().filter(u=>u.id!==id));aRenderUsers();toast('User deleted.','info');
+}
+function aRenderReports(){
+  const bks=getBookings();
+  // Popular services
+  const svcCounts={};
+  bks.forEach(b=>{svcCounts[b.svc]=(svcCounts[b.svc]||0)+1;});
+  const sorted=Object.entries(svcCounts).sort((a,b)=>b[1]-a[1]).slice(0,7);
+  const maxC=sorted[0]?.[1]||1;
+  document.getElementById('rPopular').innerHTML=sorted.map(([name,cnt])=>`
+    <div class="cbar"><div class="cbar-label">${name}</div><div class="cbar-track"><div class="cbar-fill" style="width:${(cnt/maxC)*100}%"></div></div><div class="cbar-val">${cnt}</div></div>
+  `).join('')||'<p style="color:var(--gray1);">No data.</p>';
+  // Revenue last 7 days
+  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d.toISOString().split('T')[0]);}
+  const dayRevs=days.map(d=>({day:new Date(d+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short'}),rev:bks.filter(b=>b.date===d&&b.pay==='paid').reduce((s,b)=>s+(b.amount||0),0)}));
+  const maxR=Math.max(...dayRevs.map(d=>d.rev),1);
+  document.getElementById('rRevenue').innerHTML=dayRevs.map(d=>`
+    <div class="cbar"><div class="cbar-label">${d.day}</div><div class="cbar-track"><div class="cbar-fill" style="width:${(d.rev/maxR)*100}%"></div></div><div class="cbar-val">${inr(d.rev)}</div></div>
+  `).join('');
+  // Daily sales
+  const allDates=[...new Set(bks.map(b=>b.date))].sort().reverse().slice(0,12);
+  document.getElementById('rDailySales').innerHTML=allDates.map(d=>{
+    const db=bks.filter(b=>b.date===d);
+    const comp=db.filter(b=>b.status==='completed').length;
+    const rev=db.filter(b=>b.pay==='paid').reduce((s,b)=>s+(b.amount||0),0);
+    const pend=db.filter(b=>b.status==='pending').length;
+    return`<tr><td>${fmt(d)}</td><td>${db.length}</td><td>${comp}</td><td>${inr(rev)}</td><td>${pend}</td></tr>`;
+  }).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--gray1);padding:20px;">No data available.</td></tr>';
+}
+function aLoadWebCtrl(){
+  const s=getSettings();
+  document.getElementById('ctrl-badge').value=s.badge||'';
+  document.getElementById('ctrl-sub').value=s.sub||'';
+  document.getElementById('ctrl-heroimg').value=s.heroImg||'';
+  document.getElementById('ctrl-addr').value=s.addr||'';
+  document.getElementById('ctrl-phone').value=s.phone||'';
+  document.getElementById('ctrl-email').value=s.email||'';
+  document.getElementById('ctrl-hours').value=s.hours||'';
+  document.getElementById('ctrl-offers').value=s.offers||'';
+  const galInputs=document.querySelectorAll('.gal-url-inp');
+  (s.gallery||[]).forEach((u,i)=>{if(galInputs[i])galInputs[i].value=u;});
+}
+function saveHero(){
+  const s=getSettings();
+  s.badge=document.getElementById('ctrl-badge').value.trim();
+  s.sub=document.getElementById('ctrl-sub').value.trim();
+  setSettings(s);applySettings();toast('Homepage text updated!','success');
+}
+function saveHeroImg(){
+  const s=getSettings();
+  s.heroImg=document.getElementById('ctrl-heroimg').value.trim();
+  setSettings(s);applySettings();toast('Hero image updated!','success');
+}
+function saveContact(){
+  const s=getSettings();
+  s.addr=document.getElementById('ctrl-addr').value.trim();
+  s.phone=document.getElementById('ctrl-phone').value.trim();
+  s.email=document.getElementById('ctrl-email').value.trim();
+  s.hours=document.getElementById('ctrl-hours').value.trim();
+  setSettings(s);applySettings();toast('Contact details saved!','success');
+}
+function saveOffers(){
+  const s=getSettings();
+  s.offers=document.getElementById('ctrl-offers').value.trim();
+  setSettings(s);applySettings();toast('Offers updated!','success');
+}
+function saveGallery(){
+  const s=getSettings();
+  s.gallery=Array.from(document.querySelectorAll('.gal-url-inp')).map(i=>i.value.trim()).filter(Boolean);
+  setSettings(s);applySettings();toast('Gallery updated!','success');
+}
+
+/* ══════════════════════════════════════
+   INIT
+══════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded',()=>{
+  // Loader
+  setTimeout(()=>{document.getElementById('loader').classList.add('hide');},2200);
+
+  // Restore session
+  const sess=gLS('noir_session',null);
+  if(sess){
+    curUser=sess;
+    if(curUser.type==='admin'){setTimeout(openAdmin,2300);}
+    else{setTimeout(openUD,2300);}
+  }else{
+    setTimeout(()=>{revealElements();animateCounters();},2300);
+  }
+
+  // Site init
+  applySettings();
+  renderSvcGrid();
+  renderFAQ();
+  renderTestiDots();
+  populateSvcDropdowns();
+
+  // Set min date
+  const td=today();
+  ['bk-date','udbk-date'].forEach(id=>{const e=document.getElementById(id);if(e)e.min=td;});
+
+  // Scroll events
+  window.dispatchEvent(new Event('scroll'));
+
+  // Enter key login
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){
+      const lp=document.getElementById('login-page');
+      if(lp&&lp.classList.contains('active')){
+        const linForm=document.getElementById('lform-in');
+        const lupForm=document.getElementById('lform-up');
+        if(linForm.style.display!=='none')doLogin();
+        else if(lupForm.style.display!=='none')doRegister();
+      }
+    }
+  });
+
+  // Mobile sidebar btn
+  const msb=document.getElementById('aSidebarBtn');
+  if(msb)msb.style.display=window.innerWidth<=768?'block':'none';
+  window.addEventListener('resize',()=>{if(msb)msb.style.display=window.innerWidth<=768?'block':'none';});
+
+  // Request notif on first load (silently)
+  setTimeout(reqNotifPermSilent,4000);
+});
+
+// Save session on tab close
+window.addEventListener('beforeunload',()=>{if(curUser)sLS('noir_session',curUser);else localStorage.removeItem('noir_session');});
+</script>
+</body>
+</html>
